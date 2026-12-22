@@ -168,6 +168,96 @@ const LEVEL_FALLBACK_ORDER: Record<LevelCode, LevelCode[]> = {
   'N': ['N', 'H', 'V', 'C']
 };
 
+const TYPE_DEFAULT_WEIGHTS: Record<QuestionType, number> = {
+  C: 0.45,
+  F: 0.20,
+  S: 0.20,
+  T: 0.15
+};
+
+const RANGE_PRESETS = [
+  { label: 'Cơ bản', min: 15, max: 20 },
+  { label: 'Vừa vặn', min: 25, max: 30 },
+  { label: 'Chuyên đề', min: 35, max: 45 },
+  { label: 'Luyện tập sâu', min: 45, max: 60 },
+  { label: 'Tổng ôn chọn lọc', min: 60, max: 80 }
+] as const;
+
+// Phân bổ tỉ lệ 4:3:2:1 (NB 40% - TH 30% - VD 20% - VDC 10%) chính xác theo phần dư lớn nhất
+const computeLevelTargets4321 = (total: number): Record<LevelCode, number> => {
+  const result: Record<LevelCode, number> = { N: 0, H: 0, V: 0, C: 0 };
+  if (total <= 0) return result;
+  const weights: Array<{ lv: LevelCode; w: number; order: number }> = [
+    { lv: 'N', w: 0.4, order: 0 },
+    { lv: 'H', w: 0.3, order: 1 },
+    { lv: 'V', w: 0.2, order: 2 },
+    { lv: 'C', w: 0.1, order: 3 }
+  ];
+  const parts = weights.map(({ lv, w, order }) => {
+    const exact = total * w;
+    const base = Math.floor(exact);
+    return { lv, base, frac: exact - base, order };
+  });
+  let rem = total - parts.reduce((s, p) => s + p.base, 0);
+  parts.forEach(p => { result[p.lv] = p.base; });
+  parts
+    .slice()
+    .sort((a, b) => (b.frac !== a.frac ? b.frac - a.frac : a.order - b.order))
+    .forEach(p => {
+      if (rem > 0) {
+        result[p.lv] += 1;
+        rem -= 1;
+      }
+    });
+  return result;
+};
+
+const formatLevelRange = (lo: number, hi: number): string => (lo === hi ? `${lo}` : `${lo}–${hi}`);
+
+const distributeTotalAcrossTypes = (
+  total: number,
+  activeTypes: QuestionType[],
+  bankCounts: Record<QuestionType, number>,
+  respectBankCap: boolean
+): Record<QuestionType, number> => {
+  const result: Record<QuestionType, number> = { C: 0, F: 0, S: 0, T: 0 };
+  if (total <= 0 || activeTypes.length === 0) return result;
+
+  const totalBankAvailable = activeTypes.reduce((sum, t) => sum + (bankCounts[t] || 0), 0);
+  const useCap = respectBankCap && totalBankAvailable > 0;
+  let remaining = useCap ? Math.min(total, totalBankAvailable) : total;
+
+  let eligible = activeTypes.filter(t => !useCap || (bankCounts[t] || 0) > 0);
+  if (eligible.length === 0) return result;
+
+  // Phân bổ theo trọng số chuẩn đề Toán, nếu loại nào chạm trần kho sẽ tự động chia lại phần dư cho các loại còn chỗ
+  while (remaining > 0 && eligible.length > 0) {
+    const weightSum = eligible.reduce((sum, t) => sum + (TYPE_DEFAULT_WEIGHTS[t] || 0.25), 0);
+    const quotas = eligible.map(t => {
+      const exact = (remaining * (TYPE_DEFAULT_WEIGHTS[t] || 0.25)) / weightSum;
+      const base = Math.floor(exact);
+      return { type: t, base, frac: exact - base };
+    });
+
+    let assignedInPass = 0;
+    const leftoverForFrac = remaining - quotas.reduce((s, q) => s + q.base, 0);
+    quotas.sort((a, b) => b.frac - a.frac);
+    quotas.forEach((q, idx) => {
+      const want = q.base + (idx < leftoverForFrac ? 1 : 0);
+      const cap = useCap ? Math.max(0, (bankCounts[q.type] || 0) - result[q.type]) : want;
+      const add = Math.min(want, cap);
+      result[q.type] += add;
+      assignedInPass += add;
+    });
+
+    remaining -= assignedInPass;
+    if (assignedInPass === 0) break;
+    eligible = eligible.filter(t => !useCap || result[t] < (bankCounts[t] || 0));
+  }
+
+  return result;
+};
+
 const compareFormCodes = (a: string, b: string): number => {
   const numA = parseInt(a.replace(/^\D+/, ''), 10);
   const numB = parseInt(b.replace(/^\D+/, ''), 10);
@@ -396,6 +486,11 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
     C: number;
   }
 
+  interface RangeBounds {
+    min: number;
+    max: number;
+  }
+
   interface SmartPickConfig {
     grade: string;
     subject: string;
@@ -403,7 +498,16 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
     lesson: string;
     selectedTypes: { C: boolean; F: boolean; S: boolean; T: boolean };
     targets: { C: number; F: number; S: number; T: number };
-    useCustomLevels: boolean;
+    pickMode: 'AUTO' | 'RANGE' | 'CUSTOM';
+    rangeScope: 'TOTAL' | 'PER_TYPE';
+    totalRange: RangeBounds;
+    typeRanges: {
+      C: RangeBounds;
+      F: RangeBounds;
+      S: RangeBounds;
+      T: RangeBounds;
+    };
+    useCustomLevels?: boolean;
     customLevelTargets: {
       C: LevelCounts;
       F: LevelCounts;
@@ -417,21 +521,43 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
       grade: 'ALL', subject: 'ALL', chapter: 'ALL', lesson: 'ALL',
       selectedTypes: { C: true, F: true, S: true, T: true },
       targets: { C: 20, F: 10, S: 10, T: 10 },
+      pickMode: 'AUTO',
+      rangeScope: 'TOTAL',
+      totalRange: { min: 25, max: 30 },
+      typeRanges: {
+        C: { min: 12, max: 16 },
+        F: { min: 4, max: 6 },
+        S: { min: 4, max: 6 },
+        T: { min: 2, max: 4 }
+      },
       useCustomLevels: false,
       customLevelTargets: {
-        C: { N: 6, H: 6, V: 4, C: 4 },
-        F: { N: 3, H: 3, V: 2, C: 2 },
-        S: { N: 3, H: 3, V: 2, C: 2 },
-        T: { N: 3, H: 3, V: 2, C: 2 }
+        C: { N: 8, H: 6, V: 4, C: 2 },
+        F: { N: 4, H: 3, V: 2, C: 1 },
+        S: { N: 4, H: 3, V: 2, C: 1 },
+        T: { N: 4, H: 3, V: 2, C: 1 }
       }
     };
     const savedV4 = localStorage.getItem('smartPickConfig_v4');
     if (savedV4) {
       try { 
         const parsed = JSON.parse(savedV4); 
+        const resolvedPickMode: 'AUTO' | 'RANGE' | 'CUSTOM' =
+          parsed.pickMode === 'RANGE' || parsed.pickMode === 'CUSTOM' || parsed.pickMode === 'AUTO'
+            ? parsed.pickMode
+            : parsed.useCustomLevels ? 'CUSTOM' : 'AUTO';
         return {
           ...defaultConfig,
           ...parsed,
+          pickMode: resolvedPickMode,
+          rangeScope: parsed.rangeScope === 'PER_TYPE' ? 'PER_TYPE' : 'TOTAL',
+          totalRange: { ...defaultConfig.totalRange, ...(parsed.totalRange || {}) },
+          typeRanges: {
+            C: { ...defaultConfig.typeRanges.C, ...(parsed.typeRanges?.C || {}) },
+            F: { ...defaultConfig.typeRanges.F, ...(parsed.typeRanges?.F || {}) },
+            S: { ...defaultConfig.typeRanges.S, ...(parsed.typeRanges?.S || {}) },
+            T: { ...defaultConfig.typeRanges.T, ...(parsed.typeRanges?.T || {}) }
+          },
           selectedTypes: { ...defaultConfig.selectedTypes, ...(parsed.selectedTypes || {}) },
           targets: { ...defaultConfig.targets, ...(parsed.targets || {}) },
           customLevelTargets: {
@@ -453,6 +579,7 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
           subject: parsed.subject || 'ALL',
           chapter: parsed.chapter || 'ALL',
           lesson: 'ALL',
+          pickMode: parsed.useCustomLevels ? 'CUSTOM' : 'AUTO',
           useCustomLevels: parsed.useCustomLevels ?? false,
           selectedTypes: { ...defaultConfig.selectedTypes, ...(parsed.selectedTypes || {}) },
           targets: { ...defaultConfig.targets, ...(parsed.targets || {}) },
@@ -641,13 +768,30 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
       return;
     }
 
+    let resolvedTypeTargets: Record<QuestionType, number> = { C: 0, F: 0, S: 0, T: 0 };
+    if (smartConfig.pickMode === 'RANGE') {
+      let totalPickedFromRanges = 0;
+      activeTypes.forEach(type => {
+        const r = smartConfig.typeRanges[type] || { min: 0, max: 0 };
+        const lo = Math.max(0, Math.min(r.min || 0, r.max || 0));
+        const hi = Math.max(lo, Math.max(r.min || 0, r.max || 0));
+        const chosen = lo + Math.floor(Math.random() * (hi - lo + 1));
+        resolvedTypeTargets[type] = chosen;
+        totalPickedFromRanges += chosen;
+      });
+      if (totalPickedFromRanges <= 0) {
+        setStatusNotice("Vui lòng nhập khoảng số câu lớn hơn 0 cho ít nhất một loại đã chọn!");
+        return;
+      }
+    }
+
     const finalSelected: Question[] = [];
     const usedUids = new Set<string>();
 
     activeTypes.forEach(type => {
       let levelTargets: Record<LevelCode, number>;
 
-      if (smartConfig.useCustomLevels) {
+      if (smartConfig.pickMode === 'CUSTOM') {
         const customLT = smartConfig.customLevelTargets[type] || { N: 0, H: 0, V: 0, C: 0 };
         levelTargets = {
           'N': Math.max(0, customLT.N || 0),
@@ -656,15 +800,11 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
           'C': Math.max(0, customLT.C || 0)
         };
       } else {
-        const typeTargetTotal = smartConfig.targets[type] || 0;
+        const typeTargetTotal = smartConfig.pickMode === 'RANGE'
+          ? (resolvedTypeTargets[type] || 0)
+          : (smartConfig.targets[type] || 0);
         if (typeTargetTotal <= 0) return;
-        levelTargets = {
-          'N': Math.round(typeTargetTotal * 0.3),
-          'H': Math.round(typeTargetTotal * 0.3),
-          'V': Math.round(typeTargetTotal * 0.2),
-          'C': 0
-        };
-        levelTargets.C = Math.max(0, typeTargetTotal - (levelTargets.N + levelTargets.H + levelTargets.V));
+        levelTargets = computeLevelTargets4321(typeTargetTotal);
       }
 
       const typePool = questions.filter((q: Question) => 
@@ -951,97 +1091,262 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
                 </div>
               </div>
 
-              {/* Mode Toggle: Auto 3:3:2:2 vs Custom Level Counts */}
+              {/* Mode Toggle: Auto 4:3:2:1 vs Range Min-Max vs Custom Level Counts */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 bg-slate-900/60 p-3 rounded-2xl border border-slate-800">
                 <div className="flex items-center gap-2 text-xs font-black text-slate-200">
                   <Zap size={16} className="text-amber-400" />
-                  <span>Chế độ phân bổ Mức độ câu hỏi:</span>
+                  <span>Chế độ chọn số lượng & phân bổ mức độ:</span>
                 </div>
-                <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+                <div className="flex flex-wrap bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
                   <button 
-                    onClick={() => updateSmartConfig({ useCustomLevels: false })}
-                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${!smartConfig.useCustomLevels ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
+                    type="button"
+                    onClick={() => updateSmartConfig({ pickMode: 'AUTO', useCustomLevels: false })}
+                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${smartConfig.pickMode === 'AUTO' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
                   >
-                    ⚡ Tỉ lệ 3:3:2:2 Tự động
+                    ⚡ Số cố định (4:3:2:1)
                   </button>
                   <button 
-                    onClick={() => updateSmartConfig({ useCustomLevels: true })}
-                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${smartConfig.useCustomLevels ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
+                    type="button"
+                    onClick={() => updateSmartConfig({ pickMode: 'RANGE', useCustomLevels: false })}
+                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${smartConfig.pickMode === 'RANGE' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
                   >
-                    ⚙️ Tùy chỉnh số câu NB - TH - VD - VDC
+                    🎯 Chọn theo khoảng (Min – Max)
+                  </button>
+                  <button 
+                    type="button"
+                    onClick={() => updateSmartConfig({ pickMode: 'CUSTOM', useCustomLevels: true })}
+                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${smartConfig.pickMode === 'CUSTOM' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
+                  >
+                    ⚙️ Tùy chỉnh NB - TH - VD - VDC
                   </button>
                 </div>
               </div>
 
-              {/* Cards for Question Types (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {typeMapInfo.map(tInfo => {
-                  const typeKey = tInfo.key as QuestionType;
-                  const isChecked = smartConfig.selectedTypes[typeKey];
-                  const totalInBank = tInfo.available.total;
-                  
-                  return (
-                    <div 
-                      key={typeKey} 
-                      className={`p-3.5 rounded-2xl border transition-all ${
-                        isChecked 
-                          ? 'bg-slate-900/80 border-indigo-500/50 shadow-lg' 
-                          : 'bg-slate-950/40 border-slate-800/80 opacity-60'
-                      }`}
-                    >
-                      {/* Card Header */}
-                      <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/80">
-                        <div className="flex items-center gap-2">
-                          <input 
-                            type="checkbox" 
-                            id={`check-${typeKey}`} 
-                            checked={isChecked} 
-                            onChange={e => updateSmartConfig({
-                              selectedTypes: { ...smartConfig.selectedTypes, [typeKey]: e.target.checked }
-                            })} 
-                            className="w-4 h-4 rounded accent-indigo-500 cursor-pointer" 
-                          />
-                          <label htmlFor={`check-${typeKey}`} className="text-xs font-black text-white uppercase tracking-wider cursor-pointer">
-                            {tInfo.name}
-                          </label>
-                        </div>
-                        <span className="px-2 py-0.5 bg-slate-950 rounded-md border border-slate-800 text-[9px] font-black text-slate-400">
-                          Kho: {totalInBank}
+              {/* Range Configuration Bar (shown when pickMode === 'RANGE') */}
+              {smartConfig.pickMode === 'RANGE' && (() => {
+                const activeTypes = (Object.entries(smartConfig.selectedTypes)
+                  .filter(([_, v]) => v)
+                  .map(([k]) => k)) as QuestionType[];
+                const bankCounts: Record<QuestionType, number> = {
+                  C: availableStats.C.total,
+                  F: availableStats.F.total,
+                  S: availableStats.S.total,
+                  T: availableStats.T.total
+                };
+                const activeBankTotal = activeTypes.reduce((sum, t) => sum + bankCounts[t], 0);
+                const perTypeMinSum = activeTypes.reduce((sum, t) => sum + Math.min(smartConfig.typeRanges[t]?.min || 0, smartConfig.typeRanges[t]?.max || 0), 0);
+                const perTypeMaxSum = activeTypes.reduce((sum, t) => sum + Math.max(smartConfig.typeRanges[t]?.min || 0, smartConfig.typeRanges[t]?.max || 0), 0);
+
+                const applyTotalRangeToCards = (targetMin: number, targetMax: number) => {
+                  const typesToFill: QuestionType[] = activeTypes.length > 0 ? activeTypes : ['C', 'F', 'S', 'T'];
+                  const minDist = distributeTotalAcrossTypes(targetMin, typesToFill, bankCounts, true);
+                  const maxDist = distributeTotalAcrossTypes(targetMax, typesToFill, bankCounts, true);
+                  const nextTypeRanges = { ...smartConfig.typeRanges };
+                  typesToFill.forEach(t => {
+                    nextTypeRanges[t] = {
+                      min: minDist[t] || 0,
+                      max: Math.max(minDist[t] || 0, maxDist[t] || 0)
+                    };
+                  });
+                  updateSmartConfig({
+                    totalRange: { min: targetMin, max: targetMax },
+                    typeRanges: nextTypeRanges
+                  });
+                };
+
+                // Gợi ý khoảng vừa đủ theo độ lớn kho (không tham lấy hết khi ngân hàng có nhiều câu)
+                const handleCuratedEstimate = () => {
+                  if (activeBankTotal <= 0) {
+                    applyTotalRangeToCards(25, 30);
+                    return;
+                  }
+                  let estMin: number;
+                  let estMax: number;
+                  if (activeBankTotal <= 15) {
+                    estMin = Math.max(1, Math.round(activeBankTotal * 0.5));
+                    estMax = Math.max(estMin, Math.round(activeBankTotal * 0.75));
+                  } else if (activeBankTotal <= 40) {
+                    estMin = 15;
+                    estMax = Math.min(activeBankTotal, 22);
+                  } else if (activeBankTotal <= 100) {
+                    estMin = 25;
+                    estMax = 35;
+                  } else if (activeBankTotal <= 250) {
+                    estMin = 35;
+                    estMax = 50;
+                  } else {
+                    estMin = 45;
+                    estMax = 60;
+                  }
+                  applyTotalRangeToCards(estMin, estMax);
+                };
+
+                return (
+                  <div className="bg-indigo-950/25 p-3.5 rounded-2xl border border-indigo-500/30 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Target size={15} className="text-indigo-400" />
+                        <span className="text-[11px] font-black uppercase tracking-wider text-white">
+                          Chọn nhanh khoảng gợi ý (tự điền vào 4 mục bên dưới để bạn chỉnh tự do)
                         </span>
                       </div>
+                      <span className="px-2.5 py-1 bg-slate-950 rounded-lg border border-indigo-500/30 text-[10px] font-black text-indigo-300">
+                        Tổng cả đề: {perTypeMinSum === perTypeMaxSum ? `${perTypeMinSum}` : `${perTypeMinSum} – ${perTypeMaxSum}`} câu
+                      </span>
+                    </div>
 
-                      {/* Input fields based on useCustomLevels toggle */}
-                      {!smartConfig.useCustomLevels ? (
-                        <div className="space-y-2">
-                          <label className="text-[9px] font-bold text-slate-400 uppercase">Tổng số câu cần bốc</label>
-                          <div className="relative">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[9px] font-black text-slate-400 uppercase mr-0.5">Gợi ý gọn vừa đủ:</span>
+                      {RANGE_PRESETS.map(p => {
+                        const isActive = perTypeMinSum === p.min && perTypeMaxSum === p.max;
+                        return (
+                          <button
+                            key={p.label}
+                            type="button"
+                            onClick={() => applyTotalRangeToCards(p.min, p.max)}
+                            className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all ${
+                              isActive
+                                ? 'bg-indigo-600/30 border-indigo-400 text-white shadow'
+                                : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-white hover:border-slate-600'
+                            }`}
+                          >
+                            {p.label} <span className="text-indigo-300 font-black">({p.min}–{p.max})</span>
+                          </button>
+                        );
+                      })}
+                      <button
+                        type="button"
+                        onClick={handleCuratedEstimate}
+                        className="px-2.5 py-1 rounded-lg text-[10px] font-black border bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition-all"
+                        title="Tự chọn một khoảng tinh gọn vừa đủ, không lấy dàn trải hết cả kho"
+                      >
+                        ✨ Chọn lọc vừa đủ ({activeBankTotal > 0 ? `kho ${activeBankTotal}` : 'mặc định'})
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Cards for Question Types (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {(() => {
+                  return typeMapInfo.map(tInfo => {
+                    const typeKey = tInfo.key as QuestionType;
+                    const isChecked = smartConfig.selectedTypes[typeKey];
+                    const totalInBank = tInfo.available.total;
+                    const autoTargets = computeLevelTargets4321(smartConfig.targets[typeKey] || 0);
+                    const typeRange = smartConfig.typeRanges[typeKey] || { min: 0, max: 0 };
+                    const typeLo = Math.max(0, Math.min(typeRange.min || 0, typeRange.max || 0));
+                    const typeHi = Math.max(typeLo, Math.max(typeRange.min || 0, typeRange.max || 0));
+                    const rangeLoLv = computeLevelTargets4321(typeLo);
+                    const rangeHiLv = computeLevelTargets4321(typeHi);
+                    
+                    return (
+                      <div 
+                        key={typeKey} 
+                        className={`p-3.5 rounded-2xl border transition-all ${
+                          isChecked 
+                            ? 'bg-slate-900/80 border-indigo-500/50 shadow-lg' 
+                            : 'bg-slate-950/40 border-slate-800/80 opacity-60'
+                        }`}
+                      >
+                        {/* Card Header */}
+                        <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/80">
+                          <div className="flex items-center gap-2">
                             <input 
-                              type="number" 
-                              disabled={!isChecked}
-                              min="0"
-                              max={totalInBank}
-                              value={smartConfig.targets[typeKey]} 
+                              type="checkbox" 
+                              id={`check-${typeKey}`} 
+                              checked={isChecked} 
                               onChange={e => updateSmartConfig({
-                                targets: { ...smartConfig.targets, [typeKey]: parseInt(e.target.value) || 0 }
-                              })}
-                              className="w-full h-11 bg-slate-950 border border-slate-700/80 rounded-xl px-4 text-lg font-black text-indigo-400 outline-none focus:border-indigo-500 text-center shadow-inner"
+                                selectedTypes: { ...smartConfig.selectedTypes, [typeKey]: e.target.checked }
+                              })} 
+                              className="w-4 h-4 rounded accent-indigo-500 cursor-pointer" 
                             />
+                            <label htmlFor={`check-${typeKey}`} className="text-xs font-black text-white uppercase tracking-wider cursor-pointer">
+                              {tInfo.name}
+                            </label>
                           </div>
-                          
-                          {/* Calculated 3:3:2:2 Preview */}
-                          {isChecked && (
-                            <div className="text-[9px] text-slate-400 font-bold bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 text-center space-x-1.5">
-                              <span className="text-blue-400">NB: {Math.round((smartConfig.targets[typeKey] || 0) * 0.3)}</span>
-                              <span>•</span>
-                              <span className="text-emerald-400">TH: {Math.round((smartConfig.targets[typeKey] || 0) * 0.3)}</span>
-                              <span>•</span>
-                              <span className="text-amber-400">VD: {Math.round((smartConfig.targets[typeKey] || 0) * 0.2)}</span>
-                              <span>•</span>
-                              <span className="text-rose-400">VDC: {Math.max(0, (smartConfig.targets[typeKey] || 0) - Math.round((smartConfig.targets[typeKey] || 0)*0.3)*2 - Math.round((smartConfig.targets[typeKey] || 0)*0.2))}</span>
-                            </div>
-                          )}
+                          <span className="px-2 py-0.5 bg-slate-950 rounded-md border border-slate-800 text-[9px] font-black text-slate-400">
+                            Kho: {totalInBank}
+                          </span>
                         </div>
-                      ) : (
+
+                        {/* Input fields based on pickMode */}
+                        {smartConfig.pickMode === 'AUTO' ? (
+                          <div className="space-y-2">
+                            <label className="text-[9px] font-bold text-slate-400 uppercase">Tổng số câu cần bốc</label>
+                            <div className="relative">
+                              <input 
+                                type="number" 
+                                disabled={!isChecked}
+                                min="0"
+                                max={totalInBank}
+                                value={smartConfig.targets[typeKey]} 
+                                onChange={e => updateSmartConfig({
+                                  targets: { ...smartConfig.targets, [typeKey]: parseInt(e.target.value) || 0 }
+                                })}
+                                className="w-full h-11 bg-slate-950 border border-slate-700/80 rounded-xl px-4 text-lg font-black text-indigo-400 outline-none focus:border-indigo-500 text-center shadow-inner"
+                              />
+                            </div>
+                            
+                            {/* Calculated 4:3:2:1 Preview */}
+                            {isChecked && (
+                              <div className="text-[9px] text-slate-400 font-bold bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 text-center space-x-1.5">
+                                <span className="text-blue-400">NB: {autoTargets.N}</span>
+                                <span>•</span>
+                                <span className="text-emerald-400">TH: {autoTargets.H}</span>
+                                <span>•</span>
+                                <span className="text-amber-400">VD: {autoTargets.V}</span>
+                                <span>•</span>
+                                <span className="text-rose-400">VDC: {autoTargets.C}</span>
+                              </div>
+                            )}
+                          </div>
+                        ) : smartConfig.pickMode === 'RANGE' ? (
+                          <div className="space-y-2">
+                            <label className="text-[9px] font-bold text-slate-400 uppercase">Khoảng số câu (Từ – Đến)</label>
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                type="number"
+                                disabled={!isChecked}
+                                min="0"
+                                value={typeRange.min}
+                                onChange={e => updateSmartConfig({
+                                  typeRanges: {
+                                    ...smartConfig.typeRanges,
+                                    [typeKey]: { ...typeRange, min: Math.max(0, parseInt(e.target.value) || 0) }
+                                  }
+                                })}
+                                className="w-full h-11 bg-slate-950 border border-slate-700/80 rounded-xl text-base font-black text-indigo-400 outline-none focus:border-indigo-500 text-center shadow-inner"
+                              />
+                              <span className="text-slate-500 font-black text-xs">–</span>
+                              <input
+                                type="number"
+                                disabled={!isChecked}
+                                min="0"
+                                value={typeRange.max}
+                                onChange={e => updateSmartConfig({
+                                  typeRanges: {
+                                    ...smartConfig.typeRanges,
+                                    [typeKey]: { ...typeRange, max: Math.max(0, parseInt(e.target.value) || 0) }
+                                  }
+                                })}
+                                className="w-full h-11 bg-slate-950 border border-slate-700/80 rounded-xl text-base font-black text-indigo-400 outline-none focus:border-indigo-500 text-center shadow-inner"
+                              />
+                            </div>
+                            {isChecked && (
+                              <div className="text-[9px] text-slate-400 font-bold bg-slate-950/80 p-2 rounded-lg border border-slate-800/80 text-center space-x-1">
+                                <span className="text-blue-400">NB: {formatLevelRange(rangeLoLv.N, rangeHiLv.N)}</span>
+                                <span>•</span>
+                                <span className="text-emerald-400">TH: {formatLevelRange(rangeLoLv.H, rangeHiLv.H)}</span>
+                                <span>•</span>
+                                <span className="text-amber-400">VD: {formatLevelRange(rangeLoLv.V, rangeHiLv.V)}</span>
+                                <span>•</span>
+                                <span className="text-rose-400">VDC: {formatLevelRange(rangeLoLv.C, rangeHiLv.C)}</span>
+                              </div>
+                            )}
+                          </div>
+                        ) : (
                         <div className="space-y-2">
                           <div className="grid grid-cols-2 gap-2">
                             {/* NB */}
@@ -1143,7 +1448,8 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
                       )}
                     </div>
                   );
-                })}
+                });
+              })()}
               </div>
 
               {/* Form Coverage & Adjacent Level Fallback Guarantee Card */}
@@ -1174,7 +1480,13 @@ const RandomSelectionModal = ({ questions, onClose, onConfirm }: any) => {
             ) : (
               <>
                 <CheckCircle size={16} className="text-emerald-500 shrink-0"/>
-                <span>Sẵn sàng bốc câu hỏi</span>
+                <span>
+                  {activeTab === 'SMART' && smartConfig.pickMode === 'RANGE'
+                    ? 'Sẵn sàng bốc ngẫu nhiên theo khoảng từng mục (tỉ lệ 4:3:2:1)'
+                    : activeTab === 'SMART' && smartConfig.pickMode === 'AUTO'
+                      ? 'Sẵn sàng bốc câu hỏi theo tỉ lệ 4:3:2:1'
+                      : 'Sẵn sàng bốc câu hỏi'}
+                </span>
               </>
             )}
           </div>
