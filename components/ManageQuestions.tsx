@@ -7,15 +7,24 @@ import {
   FileText, Database, Square, X, PlusCircle, Trash, Copy, AlertTriangle, ExternalLink,
   Hash, ChevronRight, CheckSquare as CheckIcon, Eraser, Plus, ListFilter, Save,
   PlusSquare, Play, CheckCircle, Filter, ChevronUp, ChevronDown, Copy as CopyIcon, Loader2,
-  ScanSearch, ShieldCheck, Zap, Wand2, Target, FileUp, Upload
+  ScanSearch, ShieldCheck, Zap, Wand2, Target, FileUp, Upload, Check, ArrowUpDown
 } from 'lucide-react';
 import { LEVEL_MAP, GRADE_MAP, SUBJECT_MAP, CURRICULUM_DATA, GRADE_TO_CODE } from '../constants';
 import { parseLatex, validateQuestionWithFilters, ID_REGEX, parseId, getCurriculumChapters, getAvailableSubjects, isGradeTHCS } from '../utils';
 
 // --- QUICK LOAD MODAL ---
-const QuickLoadModal = ({ onClose, onLoaded }: { onClose: () => void, onLoaded: (qs: Question[]) => void }) => {
+const QuickLoadModal = ({
+  onClose,
+  onLoaded,
+  onNotify,
+}: {
+  onClose: () => void;
+  onLoaded: (qs: Question[]) => void;
+  onNotify?: (msg: string, tone?: 'success' | 'error') => void;
+}) => {
   const [input, setInput] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleProcess = () => {
@@ -23,10 +32,10 @@ const QuickLoadModal = ({ onClose, onLoaded }: { onClose: () => void, onLoaded: 
     const parsed = parseLatex(input);
     if (parsed.length > 0) {
       onLoaded(parsed);
-      alert(`Đã nạp thành công ${parsed.length} câu hỏi vào kho!`);
+      onNotify?.(`Đã nạp ${parsed.length} câu hỏi vào kho`, 'success');
       onClose();
     } else {
-      alert("Không tìm thấy mã câu hỏi hợp lệ trong văn bản.");
+      setErrorMsg('Không tìm thấy mã câu hỏi hợp lệ trong văn bản.');
     }
   };
 
@@ -35,6 +44,7 @@ const QuickLoadModal = ({ onClose, onLoaded }: { onClose: () => void, onLoaded: 
     if (!files || files.length === 0) return;
 
     setIsProcessing(true);
+    setErrorMsg('');
     let allParsedQuestions: Question[] = [];
     let filesProcessed = 0;
 
@@ -56,13 +66,13 @@ const QuickLoadModal = ({ onClose, onLoaded }: { onClose: () => void, onLoaded: 
 
       if (allParsedQuestions.length > 0) {
         onLoaded(allParsedQuestions);
-        alert(`Đã nạp thành công ${allParsedQuestions.length} câu hỏi từ ${filesProcessed} tệp!`);
+        onNotify?.(`Đã nạp ${allParsedQuestions.length} câu từ ${filesProcessed} tệp`, 'success');
         onClose();
       } else {
-        alert("Không tìm thấy mã câu hỏi hợp lệ trong các tệp đã chọn.");
+        setErrorMsg('Không tìm thấy mã câu hỏi hợp lệ trong các tệp đã chọn.');
       }
     } catch (error) {
-      alert("Có lỗi xảy ra trong quá trình đọc file.");
+      setErrorMsg('Có lỗi xảy ra trong quá trình đọc file.');
       console.error(error);
     } finally {
       setIsProcessing(false);
@@ -81,9 +91,14 @@ const QuickLoadModal = ({ onClose, onLoaded }: { onClose: () => void, onLoaded: 
         </div>
         <div className="p-6 space-y-4 flex-1 flex flex-col min-h-0">
           <p className="text-xs text-slate-400 italic">Dán mã LaTeX trực tiếp hoặc chọn nhiều tệp tin từ máy tính:</p>
+          {errorMsg && (
+            <div className="px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+              {errorMsg}
+            </div>
+          )}
           <textarea 
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => { setInput(e.target.value); if (errorMsg) setErrorMsg(''); }}
             className="flex-1 w-full bg-slate-900/50 border border-slate-700 rounded-2xl p-4 font-mono text-sm text-blue-200 outline-none focus:border-blue-500/50 transition-all resize-none custom-scrollbar min-h-[300px]"
             placeholder="\begin{ex}... \end{ex}"
           />
@@ -1515,9 +1530,10 @@ interface ManageQuestionsProps {
   onDelete: (uids: string[]) => void;
   setQuestions: React.Dispatch<React.SetStateAction<Question[]>>;
   onTransferToVerifier: (qs: Question[]) => void;
+  onTransferToSorter?: (latexText: string) => void;
 }
 
-const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExam, onDelete, setQuestions, onTransferToVerifier }) => {
+const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExam, onDelete, setQuestions, onTransferToVerifier, onTransferToSorter }) => {
   const [fGrade, setFGrade] = useState<string>('ALL');
   const [fSub, setFSub] = useState<SubjectCode | 'ALL'>('ALL');
   const [fChap, setFChap] = useState<string>('ALL');
@@ -1541,6 +1557,26 @@ const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExa
   
   const [isDupModalOpen, setIsDupModalOpen] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
+  const [copiedSelected, setCopiedSelected] = useState(false);
+  const [copiedExamAll, setCopiedExamAll] = useState(false);
+  const [inlineToast, setInlineToast] = useState<{ message: string; tone: 'success' | 'error' } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const copySelectedTimerRef = useRef<number | null>(null);
+  const copyExamTimerRef = useRef<number | null>(null);
+
+  const showToast = (message: string, tone: 'success' | 'error' = 'success') => {
+    setInlineToast({ message, tone });
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setInlineToast(null), 2200);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (copySelectedTimerRef.current) window.clearTimeout(copySelectedTimerRef.current);
+      if (copyExamTimerRef.current) window.clearTimeout(copyExamTimerRef.current);
+    };
+  }, []);
 
   const isFilterTHCS = isGradeTHCS(fGrade);
   const availableFilterSubjects = useMemo(() => getAvailableSubjects(fGrade), [fGrade]);
@@ -1596,7 +1632,19 @@ const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExa
     const selected = questions.filter(q => selectedSourceUids.has(q.uid));
     const text = selected.map(q => q.fullCode).join('\n\n');
     navigator.clipboard.writeText(text);
-    alert(`Đã copy ${selected.length} câu hỏi vào bộ nhớ tạm!`);
+    setCopiedSelected(true);
+    if (copySelectedTimerRef.current) window.clearTimeout(copySelectedTimerRef.current);
+    copySelectedTimerRef.current = window.setTimeout(() => setCopiedSelected(false), 1800);
+    showToast(`Đã copy ${selected.length} câu đã chọn`);
+  };
+
+  const handleCopyAllExam = () => {
+    if (examList.length === 0) return;
+    navigator.clipboard.writeText(examList.map(q => q.fullCode).join('\n\n'));
+    setCopiedExamAll(true);
+    if (copyExamTimerRef.current) window.clearTimeout(copyExamTimerRef.current);
+    copyExamTimerRef.current = window.setTimeout(() => setCopiedExamAll(false), 1800);
+    showToast(`Đã copy ${examList.length} câu trong đề`);
   };
 
   const handleToggleSelect = (uid: string) => {
@@ -1661,9 +1709,9 @@ const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExa
       }
 
       setSelectedSourceUids(duplicates);
-      alert(`✅ Đã tìm thấy và tích chọn ${duplicates.size} câu trùng lặp với độ chính xác ${(threshold * 100).toFixed(0)}%!`);
+      showToast(`Đã tích chọn ${duplicates.size} câu trùng lặp (${(threshold * 100).toFixed(0)}%)`);
     } catch (e) {
-      alert("❌ Lỗi trong quá trình quét dữ liệu.");
+      showToast('Lỗi trong quá trình quét dữ liệu.', 'error');
     } finally {
       setIsScanning(false);
     }
@@ -1679,10 +1727,10 @@ const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExa
   }, [examList]);
 
   return (
-    <div className="flex flex-col h-full gap-4 text-slate-200">
+    <div className="flex flex-col h-full gap-4 text-slate-200 relative">
       {isRandomModalOpen && <RandomSelectionModal questions={questions} onClose={() => setIsRandomModalOpen(false)} onConfirm={(selected: any) => { setExamList([...examList, ...selected]); setIsRandomModalOpen(false); }} />}
       {isDupModalOpen && <DuplicateSettingsModal onClose={() => setIsDupModalOpen(false)} onStart={handleStartDuplicateScan} />}
-      {isLoadModalOpen && <QuickLoadModal onClose={() => setIsLoadModalOpen(false)} onLoaded={(newQs: any) => setQuestions((prev: any) => [...prev, ...newQs])} />}
+      {isLoadModalOpen && <QuickLoadModal onClose={() => setIsLoadModalOpen(false)} onLoaded={(newQs: any) => setQuestions((prev: any) => [...prev, ...newQs])} onNotify={showToast} />}
 
       <div className="flex items-center gap-2 p-2 bg-[#1e293b]/60 rounded-2xl border border-slate-800 shadow-xl overflow-x-auto no-scrollbar shrink-0">
         <button 
@@ -1709,8 +1757,17 @@ const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExa
         <button onClick={handleToggleAllVisible} className="shrink-0 h-10 px-5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2 transition-all border border-slate-700/50">
           <CheckSquare size={16}/> {selectedSourceUids.size === displayList.length ? 'Bỏ chọn hết' : `Chọn hết (${displayList.length})`}
         </button>
-        <button onClick={handleCopySelected} className="shrink-0 h-10 px-5 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2 transition-all border border-slate-700/50" disabled={selectedSourceUids.size === 0}>
-          <CopyIcon size={16}/> Copy đã chọn
+        <button
+          onClick={handleCopySelected}
+          className={`shrink-0 h-10 px-5 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2 transition-all border ${
+            copiedSelected
+              ? 'bg-emerald-600/20 text-emerald-300 border-emerald-500/50'
+              : 'bg-slate-800 hover:bg-slate-700 text-emerald-400 border-slate-700/50'
+          }`}
+          disabled={selectedSourceUids.size === 0}
+        >
+          {copiedSelected ? <Check size={16} /> : <CopyIcon size={16} />}
+          {copiedSelected ? 'Đã copy' : 'Copy đã chọn'}
         </button>
         <div className="h-6 w-[1px] bg-slate-700 mx-1 shrink-0"></div>
         <button onClick={() => setIsRandomModalOpen(true)} className="shrink-0 h-10 px-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2 shadow-lg shadow-indigo-900/20 transition-all active:scale-95">
@@ -1858,7 +1915,28 @@ const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExa
               <div className="flex items-center gap-2 text-indigo-400"><FileText size={16}/><span className="text-[11px] font-black uppercase tracking-widest text-slate-300">DANH SÁCH ĐỀ ĐANG SOẠN ({examList.length})</span></div>
               <div className="flex gap-2">
                  <button onClick={() => setSelectedExamUids(new Set(examList.map(q => q.uid)))} className="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-[10px] font-black border border-slate-600 flex items-center gap-2 transition-all"><CheckSquare size={14}/> Chọn hết</button>
-                 <button onClick={() => { navigator.clipboard.writeText(examList.map(q=>q.fullCode).join('\n\n')); alert('Đã copy đề!'); }} className="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-[10px] font-black border border-slate-600 flex items-center gap-2 transition-all"><CopyIcon size={14}/> Copy Tất cả</button>
+                 <button
+                   onClick={handleCopyAllExam}
+                   disabled={examList.length === 0}
+                   className={`px-4 py-1.5 rounded-lg text-[10px] font-black border flex items-center gap-2 transition-all disabled:opacity-50 ${
+                     copiedExamAll
+                       ? 'bg-emerald-600/25 text-emerald-300 border-emerald-500/50'
+                       : 'bg-slate-700 hover:bg-slate-600 text-white border-slate-600'
+                   }`}
+                 >
+                   {copiedExamAll ? <Check size={14} /> : <CopyIcon size={14} />}
+                   {copiedExamAll ? 'Đã copy!' : 'Copy Tất cả'}
+                 </button>
+                 {onTransferToSorter && (
+                   <button
+                     onClick={() => onTransferToSorter(examList.map(q => q.fullCode).join('\n\n'))}
+                     disabled={examList.length === 0}
+                     className="px-4 py-1.5 bg-indigo-600/80 hover:bg-indigo-500 text-white rounded-lg text-[10px] font-black border border-indigo-500/50 flex items-center gap-2 transition-all disabled:opacity-50"
+                     title="Chuyển toàn bộ đề đang soạn sang tab Sắp xếp LaTeX"
+                   >
+                     <ArrowUpDown size={14} /> Sắp xếp LaTeX
+                   </button>
+                 )}
                  <button onClick={() => { setExamList(prev => prev.filter(q => !selectedExamUids.has(q.uid))); setSelectedExamUids(new Set()); }} className="px-4 py-1.5 bg-rose-900/40 hover:bg-rose-600 text-rose-400 hover:text-white rounded-lg text-[10px] font-black border border-rose-500/20 transition-all flex items-center gap-2"><Trash size={14}/> Xóa câu chọn</button>
               </div>
            </div>
@@ -1904,7 +1982,20 @@ const ManageQuestions: React.FC<ManageQuestionsProps> = ({ questions, onAddToExa
       </div>
 
       <div className="flex justify-between items-center px-6 py-4 bg-[#1e293b]/90 border border-slate-800 rounded-2xl shadow-inner shrink-0">
-         <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">HỆ THỐNG QUẢN TRỊ NGÂN HÀNG V2.5</span>
+         <div className="flex items-center gap-4 min-w-0">
+           <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">HỆ THỐNG QUẢN TRỊ NGÂN HÀNG V2.5</span>
+           {inlineToast && (
+             <span
+               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-bold border animate-in fade-in duration-200 ${
+                 inlineToast.tone === 'error'
+                   ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                   : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+               }`}
+             >
+               <Check size={12} /> {inlineToast.message}
+             </span>
+           )}
+         </div>
          <div className="flex gap-8 items-center">
            <span className="text-slate-400 font-black text-[11px] uppercase tracking-widest">TỔNG KHO: <span className="text-blue-500 text-sm">{questions.length}</span></span>
            <span className="text-slate-400 font-black text-[11px] uppercase tracking-widest">PHÙ HỢP: <span className="text-emerald-500 text-sm">{displayList.length}</span></span>

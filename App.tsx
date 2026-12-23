@@ -6,6 +6,7 @@ import LoadQuestions from './components/LoadQuestions';
 import ManageQuestions from './components/ManageQuestions';
 import ExamBuilder from './components/ExamBuilder';
 import LessonFilter from './components/LessonFilter';
+import LatexSorter from './components/LatexSorter';
 import { Question } from './types';
 import { LayoutDashboard, AlertCircle, Database, ChevronRight, AlertTriangle } from 'lucide-react';
 
@@ -14,6 +15,7 @@ const App: React.FC = () => {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [selectedForExam, setSelectedForExam] = useState<Question[]>([]);
   const [pendingVerifyList, setPendingVerifyList] = useState<Question[]>([]);
+  const [pendingSorterText, setPendingSorterText] = useState<string>('');
 
   const handleQuestionsLoaded = (newQs: Question[]) => {
     setQuestions(prev => [...prev, ...newQs]);
@@ -31,6 +33,11 @@ const App: React.FC = () => {
   const handleTransferToVerifier = (qs: Question[]) => {
     setPendingVerifyList(qs);
     setActiveTab('verifier');
+  };
+
+  const handleTransferToSorter = (latexText: string) => {
+    setPendingSorterText(latexText);
+    setActiveTab('sorter');
   };
 
   const handleDeleteQuestions = useCallback((uids: string[]) => {
@@ -124,9 +131,18 @@ const App: React.FC = () => {
             onDelete={handleDeleteQuestions}
             setQuestions={setQuestions}
             onTransferToVerifier={handleTransferToVerifier}
+            onTransferToSorter={handleTransferToSorter}
           />
         );
       
+      case 'sorter':
+        return (
+          <LatexSorter
+            initialInput={pendingSorterText}
+            onClearInitial={() => setPendingSorterText('')}
+          />
+        );
+
       case 'exam':
         return <ExamBuilder questions={selectedForExam} onRemove={(uid) => setSelectedForExam(prev => prev.filter(q => q.uid !== uid))} />;
         

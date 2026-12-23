@@ -1,0 +1,3681 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LATEX SORTER - LEVEL + AUTO FORMAT</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-body: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-input: #0f172a;
+      --bg-tool: #334155;
+      --text-dark: #f1f5f9;
+      --text-gray: #94a3b8;
+      --border-color: #334155;
+
+      --header-h: 80px;
+      --footer-h: 80px;
+      --radius: 20px;
+
+      --primary-color: #6366f1;
+      --error-color: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: 16px;
+      overflow: hidden;
+    }
+
+    /* ===== HEADER ===== */
+
+    header {
+      height: var(--header-h);
+      background: var(--bg-panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      border-bottom: 3px solid var(--bg-body);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #a5b4fc, #c084fc);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      box-shadow: 0 6px 15px rgba(165, 180, 252, 0.4);
+    }
+
+    .app-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: 0.5px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-subtitle {
+      font-size: 0.6em;
+      opacity: 0.7;
+      font-weight: 500;
+      margin-top: 2px;
+      color: #818cf8;
+    }
+
+    /* ===== MAIN ===== */
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 25px;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    /* ===== FILTER BAR ===== */
+
+    .filter-bar {
+      display: flex;
+      gap: 15px;
+      background: var(--bg-panel);
+      padding: 15px 20px;
+      border-radius: 16px;
+      border: 2px solid var(--border-color);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-selects-wrapper {
+      display: flex;
+      gap: 15px;
+      flex: 1;
+      flex-wrap: wrap;
+      transition: opacity 0.3s ease;
+    }
+
+    .filter-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    .filter-label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-gray);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-select {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-dark);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      outline: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .filter-select:hover,
+    .filter-select:focus {
+      border-color: #818cf8;
+    }
+
+    /* ===== TOGGLE BỘ LỌC ===== */
+
+    .switch-filter {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch-filter input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-filter {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #475569;
+      transition: 0.4s;
+      border-radius: 24px;
+    }
+
+    .slider-filter::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider-filter {
+      background-color: #818cf8;
+    }
+
+    input:checked + .slider-filter::before {
+      transform: translateX(22px);
+    }
+
+    /* ===== PANELS ===== */
+
+    .panels-container {
+      display: flex;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      flex: 1;
+      background: var(--bg-panel);
+      border: 3px solid var(--border-color);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      min-width: 0;
+    }
+
+    .panel:focus-within {
+      border-color: #a5b4fc;
+      box-shadow: 0 8px 30px rgba(165, 180, 252, 0.1);
+    }
+
+    .panel-error {
+      border-color: var(--border-color);
+    }
+
+    .panel-error:focus-within {
+      border-color: #f87171;
+      box-shadow: 0 8px 30px rgba(248, 113, 113, 0.1);
+    }
+
+    .panel-error .panel-head {
+      background: var(--bg-tool);
+      border-bottom-color: var(--border-color);
+    }
+
+    .panel-error .panel-title {
+      color: #f87171;
+    }
+
+    .panel-error .editor-area {
+      background: var(--bg-input);
+    }
+
+    .panel-error .tool-btn {
+      color: #f87171 !important;
+      border-color: var(--border-color) !important;
+      background: var(--bg-panel);
+    }
+
+    .panel-error .tool-btn:hover {
+      background: var(--border-color);
+    }
+
+    .panel-head {
+      padding: 12px 20px;
+      background: var(--bg-tool);
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dot-icon {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .panel-tools {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-color);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--text-gray);
+      cursor: pointer;
+      font-size: 12px;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover {
+      background: var(--border-color);
+      transform: translateY(-2px);
+    }
+
+    .tool-select {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: var(--text-dark);
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      font-family: 'Quicksand', sans-serif;
+      transition: 0.2s;
+      max-width: 120px;
+    }
+
+    .tool-select:hover {
+      border-color: #818cf8;
+    }
+
+    .tool-select:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ===== NÚT LỌC TRÙNG (99%-100%) ===== */
+
+    #btnDeduplicate {
+      justify-content: center;
+    }
+
+    #btnDeduplicate.dedup-active {
+      color: #38bdf8;
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+    }
+
+    #btnDeduplicate.dedup-active:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    /* ===== NÚT GIỮ THỨ TỰ ===== */
+
+    #btnKeepOrder {
+      justify-content: center;
+    }
+
+    #btnKeepOrder.keep-order-active {
+      color: #fbbf24;
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.15);
+    }
+
+    #btnKeepOrder.keep-order-active:hover {
+      background: rgba(251, 191, 36, 0.2);
+    }
+
+    /* ===== NÚT SETCOUNTER ===== */
+
+    #btnSetCounter {
+      justify-content: center;
+    }
+
+    #btnSetCounter.setcounter-active {
+      color: #34d399;
+      border-color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.15);
+    }
+
+    #btnSetCounter.setcounter-active:hover {
+      background: rgba(52, 211, 153, 0.2);
+    }
+
+    /* ===== EDITOR ===== */
+
+    .editor-area {
+      flex: 1;
+      position: relative;
+      background: var(--bg-input);
+      margin: 8px;
+      border-radius: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100%;
+      border: none;
+      resize: none;
+      padding: 15px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-dark);
+      background: transparent;
+    }
+
+    textarea::placeholder {
+      color: var(--text-gray);
+      font-style: italic;
+      opacity: 0.7;
+    }
+
+    textarea::-webkit-scrollbar {
+      width: 14px;
+    }
+
+    textarea::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    textarea::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 10px;
+      border: 4px solid var(--bg-input);
+    }
+
+    textarea::-webkit-scrollbar-thumb:hover {
+      background: var(--text-gray);
+    }
+
+    /* ===== FOOTER ===== */
+
+    footer {
+      height: var(--footer-h);
+      background: var(--bg-panel);
+      border-top: 3px solid var(--bg-body);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      gap: 15px;
+    }
+
+    .status-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--text-gray);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .status-light {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    /* ===== ENV SWITCHER ===== */
+
+    .env-switcher {
+      display: flex;
+      background: var(--bg-input);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      height: 45px;
+    }
+
+    .env-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-gray);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .env-btn:hover {
+      background: var(--bg-tool);
+    }
+
+    .env-btn.active {
+      background: var(--primary-color);
+      color: white;
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+    }
+
+    /* ===== NÚT LỚN ===== */
+
+    .big-btn {
+      color: white;
+      border: none;
+      padding: 0 20px;
+      height: 45px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .big-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .big-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #818cf8, #6366f1);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #a855f7, #9333ea);
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.3);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      box-shadow: 0 8px 20px rgba(8, 145, 178, 0.3);
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">✨</div>
+
+      <div class="app-name">
+        LATEX SORTER
+        <span class="app-subtitle">ID 6–9: [6-C1-1-1-(N)] · ID 10–12: [0D1N1-1] · 4 nhóm SUB</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="filter-bar">
+      <div
+        class="filter-item"
+        style="flex: 0 0 auto; border-right: 2px solid var(--border-color); padding-right: 15px; margin-right: 5px;"
+      >
+        <span class="filter-label" style="color: var(--primary-color);">
+          Bật lọc:
+        </span>
+
+        <label
+          class="switch-filter"
+          title="Tắt chỉ bỏ qua bộ lọc đã chọn; mã ID vẫn phải đúng khuôn và có trong cây taxonomy."
+        >
+          <input type="checkbox" id="toggleFilterBtn" checked>
+          <span class="slider-filter"></span>
+        </label>
+      </div>
+
+      <div class="filter-selects-wrapper" id="filterSelectsWrapper">
+        <div class="filter-item">
+          <span class="filter-label">🎓 Lớp:</span>
+
+          <select id="selGrade" class="filter-select">
+            <option value="">-- Tất cả --</option>
+            <option value="12">Lớp 12 (2)</option>
+            <option value="11">Lớp 11 (1)</option>
+            <option value="10">Lớp 10 (0)</option>
+            <option value="9">Lớp 9</option>
+            <option value="8">Lớp 8</option>
+            <option value="7">Lớp 7</option>
+            <option value="6">Lớp 6</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <span class="filter-label" id="subjectFilterLabel">📖 Nhánh:</span>
+
+          <select id="selSubject" class="filter-select">
+            <option value="">-- Tất cả --</option>
+            <!-- Nhánh chỉ áp dụng cho THPT, cập nhật theo lớp đã chọn bằng JS. -->
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <span class="filter-label">📚 Chương:</span>
+
+          <select id="selChapter" class="filter-select">
+            <option value="">-- Tất cả --</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <span class="filter-label">📝 Bài:</span>
+
+          <select id="selLesson" class="filter-select">
+            <option value="">-- Tất cả --</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panels-container">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <div class="dot-icon" style="background: #f472b6;"></div>
+            Dữ liệu Thô
+          </div>
+
+          <div class="panel-tools">
+            <div
+              class="tool-btn"
+              id="inBlockCount"
+              style="color: #be123c; border-color: #be123c;"
+            >
+              0 câu
+            </div>
+
+            <button type="button" class="tool-btn" onclick="clearInput()">
+              🗑
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-area">
+          <textarea
+            id="inputText"
+            spellcheck="false"
+            placeholder="Nhập câu hỏi..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <div class="dot-icon" style="background: #34d399;"></div>
+            Đã Chuẩn Hóa
+          </div>
+
+          <div class="panel-tools">
+            <select id="sortPriority" class="tool-select">
+              <option value="level_type">Bài ➔ Mức ➔ Dạng</option>
+              <option value="type_level">Bài ➔ Dạng ➔ Mức</option>
+            </select>
+
+            <button
+              type="button"
+              class="tool-btn dedup-active"
+              id="btnDeduplicate"
+              aria-pressed="true"
+              title="Bật/Tắt tự động loại bỏ các câu trùng lặp từ 99% - 100% (chỉ giữ lại câu đầu tiên)"
+            >
+              <span id="dedupIcon">🧬</span>
+              <span id="dedupText">LỌC TRÙNG: BẬT</span>
+            </button>
+
+            <button
+              type="button"
+              class="tool-btn"
+              id="btnKeepOrder"
+              aria-pressed="false"
+              title="Có SUB: giữ thứ tự gốc bên trong từng nhóm. NO SUB: giữ nguyên toàn bộ thứ tự đầu vào."
+            >
+              <span id="keepOrderIcon">↕</span>
+              <span id="keepOrderText">GIỮ THỨ TỰ: TẮT</span>
+            </button>
+
+            <button
+              type="button"
+              class="tool-btn setcounter-active"
+              id="btnSetCounter"
+              aria-pressed="true"
+              title="Bật hoặc tắt lệnh setcounter khi dùng SẮP XẾP & FORMAT"
+            >
+              <span id="setCounterIcon">🔢</span>
+              <span id="setCounterText">SETCOUNTER: BẬT</span>
+            </button>
+
+            <div
+              class="tool-btn"
+              id="outBlockCount"
+              style="color: #059669; border-color: #059669;"
+            >
+              0 câu
+            </div>
+
+            <button
+              type="button"
+              class="tool-btn"
+              style="color: #2563eb; border-color: #2563eb;"
+              onclick="copyOutput('valid')"
+            >
+              📋
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-area">
+          <textarea
+            id="outputText"
+            spellcheck="false"
+            placeholder="// Các câu ID hợp lệ sẽ xuất hiện ở đây."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="panel panel-error">
+        <div class="panel-head">
+          <div class="panel-title">
+            <div class="dot-icon" style="background: #ef4444;"></div>
+            Dữ liệu Lỗi ID
+          </div>
+
+          <div class="panel-tools">
+            <div class="tool-btn" id="errBlockCount">0 câu</div>
+
+            <button
+              type="button"
+              class="tool-btn"
+              onclick="copyOutput('error')"
+            >
+              📋
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-area">
+          <textarea
+            id="errorText"
+            spellcheck="false"
+            placeholder="// Câu sai khuôn, không có trong taxonomy hoặc không khớp bộ lọc sẽ hiển thị tại đây."
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="status-box">
+      <div class="status-light" id="statusDot"></div>
+      <span id="statusText">Hệ thống sẵn sàng</span>
+    </div>
+
+    <div class="action-group">
+      <div class="env-switcher" title="Chọn thẻ xuất đầu ra">
+        <div class="env-btn active" data-env="ex">EX</div>
+        <div class="env-btn" data-env="bt">BT</div>
+        <div class="env-btn" data-env="vd">VD</div>
+      </div>
+
+      <button
+        type="button"
+        class="big-btn btn-warning"
+        id="btnRemoveLoigiai"
+      >
+        <span>❌ XÓA LG</span>
+      </button>
+
+      <button
+        type="button"
+        class="big-btn btn-rose"
+        id="btnCleanId"
+        title="Dọn sạch ID cũ và mới"
+      >
+        <div class="spinner" id="spinnerClean"></div>
+        <span>🧹 XÓA ID</span>
+      </button>
+
+      <button
+        type="button"
+        class="big-btn btn-success"
+        id="btnIgnoreId"
+        title="Bỏ qua ID, sắp xếp tất cả các câu vào Đã Chuẩn Hóa"
+      >
+        <div class="spinner" id="spinnerIgnore"></div>
+        <span>✅ BỎ QUA ID</span>
+      </button>
+
+      <button
+        type="button"
+        class="big-btn btn-purple"
+        id="btnRunNoSub"
+        title="Sắp xếp bình thường nhưng không chèn subsubsection"
+      >
+        <div class="spinner" id="spinnerNoSub"></div>
+        <span>📑 SẮP XẾP (NO SUB)</span>
+      </button>
+
+      <button
+        type="button"
+        class="big-btn btn-cyan"
+        id="btnRunNoSubIgnoreId"
+        title="Không chèn subsubsection, bỏ qua kiểm tra ID và luôn giữ nguyên thứ tự câu đầu vào"
+      >
+        <div class="spinner" id="spinnerNoSubIgnoreId"></div>
+        <span>📑 SẮP XẾP (NO SUB) BỎ ID</span>
+      </button>
+
+      <button
+        type="button"
+        class="big-btn btn-primary"
+        id="btnRun"
+        title="Chèn 4 nhóm SUB cố định"
+      >
+        <div class="spinner" id="spinner"></div>
+        <span>⚡ SẮP XẾP & FORMAT</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const CURRICULUM_DATA = <?!= serverData ?>;
+
+    const SUBJECT_MAP = {
+      D: "Đại số / Xác suất - Thống kê / Tổ hợp",
+      H: "Hình học và Đo lường",
+      C: "Chuyên đề"
+    };
+
+    /* ========================================================
+       SƠ ĐỒ CÂY MỚI + BỘ KIỂM ID NGHIÊM NGẶT
+       - THCS: [6-C1-1-1-(N)]
+       - THPT: [0D1N1-1]
+       - Không tự chữa, đổi khuôn hay nhận ID chỉ khớp một phần.
+       - Phải tìm đến nút lá trong CURRICULUM_DATA.
+       ======================================================== */
+
+    const GRADE_TO_KEY = Object.freeze({
+      '6': '6', '7': '7', '8': '8', '9': '9',
+      '10': '0', '11': '1', '12': '2'
+    });
+    const KEY_TO_GRADE = Object.freeze({
+      '6': 6, '7': 7, '8': 8, '9': 9,
+      '0': 10, '1': 11, '2': 12
+    });
+    const LEVEL_RANK = Object.freeze({ N: 1, H: 2, V: 3, C: 4 });
+    const SUBJECT_RANK = Object.freeze({ D: 1, H: 2, C: 3 });
+    const ID_THCS_RE = /^([6789])-(C[0-9]+)-([0-9]+)-([0-9]+)-\(([NHVC])\)$/;
+    const ID_THPT_RE = /^([012])([DHC])([0-9])([NHVC])([0-9])-([0-9])$/;
+
+    /** Trả các thành phần ID nếu chuỗi TRONG ngoặc viết chuẩn 100%. */
+    function parseStrictID(idStr) {
+      if (typeof idStr !== 'string') return null;
+      const mid = ID_THCS_RE.exec(idStr);
+      if (mid) {
+        return {
+          format: 'thcs', gradeKey: mid[1],
+          grade: KEY_TO_GRADE[mid[1]], subject: '',
+          chapter: mid[2], lesson: mid[3],
+          type: mid[4], level: mid[5], id: idStr
+        };
+      }
+      const high = ID_THPT_RE.exec(idStr);
+      if (high) {
+        return {
+          format: 'thpt', gradeKey: high[1],
+          grade: KEY_TO_GRADE[high[1]], subject: high[2],
+          chapter: high[3], lesson: high[5],
+          type: high[6], level: high[4], id: idStr
+        };
+      }
+      return null;
+    }
+
+    function chaptersFor(gradeKey, subject = '') {
+      const gradeData = CURRICULUM_DATA && CURRICULUM_DATA[gradeKey];
+      if (!gradeData) return [];
+      if ('6789'.includes(gradeKey)) {
+        return Array.isArray(gradeData.chapters) ? gradeData.chapters : [];
+      }
+      return Array.isArray(gradeData[subject]) ? gradeData[subject] : [];
+    }
+
+    function findCurriculumPath(info) {
+      const gradeData = CURRICULUM_DATA && CURRICULUM_DATA[info.gradeKey];
+      if (!gradeData) return { valid: false, reason: 'Không có lớp trong cây dữ liệu' };
+      if (info.format === 'thpt' && !Array.isArray(gradeData[info.subject])) {
+        return { valid: false, reason: 'Nhánh D/H/C không có trong lớp này' };
+      }
+      const chapter = chaptersFor(info.gradeKey, info.subject)
+        .find(item => String(item.code) === info.chapter);
+      if (!chapter) return { valid: false, reason: 'Không tìm thấy mã chương trong lớp/nhánh' };
+      const lesson = (chapter.lessons || [])
+        .find(item => String(item.code) === info.lesson);
+      if (!lesson) return { valid: false, reason: 'Không tìm thấy mã bài trong chương' };
+      const type = (lesson.types || [])
+        .find(item => String(item.code) === info.type);
+      if (!type) return { valid: false, reason: 'Không tìm thấy mã dạng bài (nút lá)' };
+      return { valid: true, chapter, lesson, type };
+    }
+
+    function checkFilters(info) {
+      if (!toggleFilterBtn.checked) return { valid: true };
+      const grade = selGrade.value;
+      const subject = selSubject.value;
+      const chapter = selChapter.value;
+      const lesson = selLesson.value;
+      if (grade && Number(grade) !== info.grade) {
+        return { valid: false, reason: 'Không khớp bộ lọc Lớp' };
+      }
+      if (subject && subject !== info.subject) {
+        return { valid: false, reason: 'Không khớp bộ lọc Nhánh (lớp 6-9 không có nhánh)' };
+      }
+      if (chapter && chapter !== info.chapter) {
+        return { valid: false, reason: 'Không khớp bộ lọc Chương' };
+      }
+      if (lesson && lesson !== info.lesson) {
+        return { valid: false, reason: 'Không khớp bộ lọc Bài' };
+      }
+      return { valid: true };
+    }
+
+    function parseSortInfo(idStr) {
+      const info = parseStrictID(idStr);
+      if (!info) {
+        return { cls: 99, subjRank: 99, chapter: 99,
+          lesson: 99, type: 99, level: 99 };
+      }
+      return {
+        cls: info.grade,
+        subjRank: info.subject ? SUBJECT_RANK[info.subject] : 0,
+        chapter: Number(info.chapter.replace(/^C/, '')),
+        lesson: Number(info.lesson),
+        type: Number(info.type),
+        level: LEVEL_RANK[info.level]
+      };
+    }
+
+    function appearsToBeId(value) {
+      // Chỉ dùng nhận diện để báo lỗi; tuyệt đối không chuẩn hoá thành ID hợp lệ.
+      return /^(?:[6789](?:-?C[0-9]+[-0-9()NHVC]*|[DHXĐT][0-9A-Z_()\-]*)|[012][A-ZĐ][0-9A-Z_()\-]*)$/i.test(value);
+    }
+
+    function extractLeadingID(innerContent) {
+      // Chỉ quét chuỗi metadata ở ĐẦU môi trường, không lấy [..] trong nội dung toán.
+      const headerMatch = /^(\s*)(%?\s*(?:\[[^\]\r\n]*\]\s*)+)/.exec(innerContent);
+      if (!headerMatch) {
+        return { idStr: '', reason: 'Thiếu ID ở đầu môi trường' };
+      }
+      const tokens = [...headerMatch[2].matchAll(/\[([^\]\r\n]*)\]/g)]
+        .map(token => token[1]);
+      const proper = tokens.filter(token => parseStrictID(token));
+      const looksWrong = tokens.some(token => appearsToBeId(token) && !parseStrictID(token));
+      if (looksWrong || proper.length > 1) {
+        return { idStr: '', reason: looksWrong
+          ? 'Có ID sai khuôn, kể cả khi cùng dòng có ID khác' : 'Có nhiều ID trong cùng một câu' };
+      }
+      if (proper.length === 1) return { idStr: proper[0], reason: '' };
+      return { idStr: '', reason: tokens.some(appearsToBeId)
+        ? 'ID không đúng một trong hai khuôn bắt buộc' : 'Thiếu ID hợp lệ ở đầu môi trường' };
+    }
+
+    function stripLeadingIDTokens(afterBegin) {
+      const lead = /^(\s*%?\s*)((?:\[[^\]\r\n]*\]\s*)+)/.exec(afterBegin);
+      if (!lead) return afterBegin;
+      const tokens = [...lead[2].matchAll(/\[([^\]\r\n]*)\]/g)];
+      const countIDs = tokens.filter(t => appearsToBeId(t[1])).length;
+      if (!countIDs) return afterBegin;
+      const kept = tokens.filter(t => !appearsToBeId(t[1])).map(t => t[0]);
+      const prefix = kept.length && lead[1].includes('%') ? '%' : '';
+      return prefix + kept.join('') + afterBegin.slice(lead[0].length);
+    }
+
+    function formatErrorBlock(block) {
+      // Dòng comment LaTeX này giúp biết tại sao một câu bị đẩy sang ô Lỗi ID.
+      const reason = (block.errorReason || 'ID không hợp lệ').replace(/[\r\n%]/g, ' ');
+      return `% LỖI ID: ${reason}\n${block.raw}`;
+    }
+
+    const inputEl =
+      document.getElementById('inputText');
+
+    const outputEl =
+      document.getElementById('outputText');
+
+    const errorEl =
+      document.getElementById('errorText');
+
+    const sortPriorityEl =
+      document.getElementById('sortPriority');
+
+    const btnDeduplicate =
+      document.getElementById('btnDeduplicate');
+
+    const dedupIcon =
+      document.getElementById('dedupIcon');
+
+    const dedupText =
+      document.getElementById('dedupText');
+
+    const btnKeepOrder =
+      document.getElementById('btnKeepOrder');
+
+    const keepOrderIcon =
+      document.getElementById('keepOrderIcon');
+
+    const keepOrderText =
+      document.getElementById('keepOrderText');
+
+    const btnSetCounter =
+      document.getElementById('btnSetCounter');
+
+    const setCounterIcon =
+      document.getElementById('setCounterIcon');
+
+    const setCounterText =
+      document.getElementById('setCounterText');
+
+    const toggleFilterBtn =
+      document.getElementById('toggleFilterBtn');
+
+    const filterSelectsWrapper =
+      document.getElementById('filterSelectsWrapper');
+
+    const selGrade =
+      document.getElementById('selGrade');
+
+    const selSubject =
+      document.getElementById('selSubject');
+
+    const selChapter =
+      document.getElementById('selChapter');
+
+    const selLesson =
+      document.getElementById('selLesson');
+
+    const btnRun =
+      document.getElementById('btnRun');
+
+    const btnRunNoSub =
+      document.getElementById('btnRunNoSub');
+
+    const btnRunNoSubIgnoreId =
+      document.getElementById('btnRunNoSubIgnoreId');
+
+    const btnCleanId =
+      document.getElementById('btnCleanId');
+
+    const btnIgnoreId =
+      document.getElementById('btnIgnoreId');
+
+    const btnRemove =
+      document.getElementById('btnRemoveLoigiai');
+
+    const spinner =
+      document.getElementById('spinner');
+
+    const spinnerNoSub =
+      document.getElementById('spinnerNoSub');
+
+    const spinnerNoSubIgnoreId =
+      document.getElementById('spinnerNoSubIgnoreId');
+
+    const spinnerClean =
+      document.getElementById('spinnerClean');
+
+    const spinnerIgnore =
+      document.getElementById('spinnerIgnore');
+
+    const statusText =
+      document.getElementById('statusText');
+
+    const inBlockCountEl =
+      document.getElementById('inBlockCount');
+
+    const outBlockCountEl =
+      document.getElementById('outBlockCount');
+
+    const errBlockCountEl =
+      document.getElementById('errBlockCount');
+
+    const envBtns =
+      document.querySelectorAll('.env-btn');
+
+    let currentTargetEnv = 'ex';
+
+    /*
+     * false:
+     * Có SUB: sort bên trong từng nhóm.
+     * NO SUB: sort như cũ.
+     *
+     * true:
+     * Có SUB: vẫn gom 4 nhóm nhưng giữ thứ tự đầu vào
+     *         bên trong từng nhóm.
+     * NO SUB: giữ nguyên toàn bộ thứ tự đầu vào.
+     */
+    let keepOriginalOrder = false;
+
+    /*
+     * true: chèn \setcounter{ex|bt|vd}{0}.
+     * false: không chèn setcounter.
+     */
+    let setCounterEnabled = true;
+
+    /*
+     * true: lọc bỏ các câu giống từ 99%-100%, chỉ giữ lại câu đầu tiên.
+     * false: giữ nguyên tất cả các câu không lọc trùng.
+     */
+    let deduplicateEnabled = true;
+
+    /* ========================================================
+       NÚT BẬT/TẮT LỌC TRÙNG (99% - 100%)
+       ======================================================== */
+
+    btnDeduplicate.addEventListener('click', () => {
+      deduplicateEnabled = !deduplicateEnabled;
+
+      btnDeduplicate.classList.toggle(
+        'dedup-active',
+        deduplicateEnabled
+      );
+
+      btnDeduplicate.setAttribute(
+        'aria-pressed',
+        deduplicateEnabled ? 'true' : 'false'
+      );
+
+      if (deduplicateEnabled) {
+        dedupIcon.innerText = '🧬';
+        dedupText.innerText = 'LỌC TRÙNG: BẬT';
+        statusText.innerText =
+          'Đã BẬT lọc câu trùng (99% - 100%): Chỉ giữ lại câu đầu tiên, tự động bỏ các câu trùng phía sau.';
+      } else {
+        dedupIcon.innerText = '🔓';
+        dedupText.innerText = 'LỌC TRÙNG: TẮT';
+        statusText.innerText =
+          'Đã TẮT lọc câu trùng: Giữ lại toàn bộ các câu kể cả câu giống nhau.';
+      }
+    });
+
+    /* ========================================================
+       NÚT GIỮ THỨ TỰ
+       ======================================================== */
+
+    btnKeepOrder.addEventListener('click', () => {
+      keepOriginalOrder =
+        !keepOriginalOrder;
+
+      btnKeepOrder.classList.toggle(
+        'keep-order-active',
+        keepOriginalOrder
+      );
+
+      btnKeepOrder.setAttribute(
+        'aria-pressed',
+        keepOriginalOrder
+          ? 'true'
+          : 'false'
+      );
+
+      sortPriorityEl.disabled =
+        keepOriginalOrder;
+
+      if (keepOriginalOrder) {
+        keepOrderIcon.innerText =
+          '🔒';
+
+        keepOrderText.innerText =
+          'GIỮ THỨ TỰ: BẬT';
+
+        statusText.innerText =
+          'Có SUB: giữ thứ tự trong từng nhóm. NO SUB: giữ nguyên toàn bộ thứ tự đầu vào.';
+      } else {
+        keepOrderIcon.innerText =
+          '↕';
+
+        keepOrderText.innerText =
+          'GIỮ THỨ TỰ: TẮT';
+
+        statusText.innerText =
+          'Đã bật lại chế độ sắp xếp theo ID';
+      }
+    });
+
+    /* ========================================================
+       NÚT BẬT/TẮT SETCOUNTER
+       ======================================================== */
+
+    btnSetCounter.addEventListener('click', () => {
+      setCounterEnabled =
+        !setCounterEnabled;
+
+      btnSetCounter.classList.toggle(
+        'setcounter-active',
+        setCounterEnabled
+      );
+
+      btnSetCounter.setAttribute(
+        'aria-pressed',
+        setCounterEnabled
+          ? 'true'
+          : 'false'
+      );
+
+      if (setCounterEnabled) {
+        setCounterIcon.innerText =
+          '🔢';
+
+        setCounterText.innerText =
+          'SETCOUNTER: BẬT';
+
+        statusText.innerText =
+          `Đã bật chèn \\setcounter{${currentTargetEnv}}{0}`;
+      } else {
+        setCounterIcon.innerText =
+          '🚫';
+
+        setCounterText.innerText =
+          'SETCOUNTER: TẮT';
+
+        statusText.innerText =
+          'Đã tắt chèn lệnh setcounter';
+      }
+    });
+
+    /* ========================================================
+       CHỌN EX, BT, VD
+       ======================================================== */
+
+    envBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        envBtns.forEach(item => {
+          item.classList.remove('active');
+        });
+
+        btn.classList.add('active');
+
+        currentTargetEnv =
+          btn.getAttribute('data-env');
+
+        if (setCounterEnabled) {
+          statusText.innerText =
+            `Đang dùng \\setcounter{${currentTargetEnv}}{0}`;
+        }
+      });
+    });
+
+    /* ========================================================
+       BỘ LỌC
+       ======================================================== */
+
+    selGrade.addEventListener('change', updateSubjects);
+    selSubject.addEventListener('change', updateChapters);
+    selChapter.addEventListener('change', updateLessons);
+
+    toggleFilterBtn.addEventListener('change', event => {
+      filterSelectsWrapper.classList.toggle('filter-disabled', !event.target.checked);
+    });
+
+    function resetOptions(selectEl) {
+      selectEl.replaceChildren(new Option('-- Tất cả --', ''));
+    }
+
+    function updateSubjects() {
+      resetOptions(selSubject);
+      const gradeKey = GRADE_TO_KEY[selGrade.value];
+      const gradeData = gradeKey && CURRICULUM_DATA[gradeKey];
+      const isTHCS = gradeKey && '6789'.includes(gradeKey);
+      selSubject.disabled = !!isTHCS;
+      document.getElementById('subjectFilterLabel').textContent =
+        isTHCS ? '📖 Nhánh: (không áp dụng)' : '📖 Nhánh:';
+      if (!isTHCS) {
+        ['D', 'H', 'C'].forEach(subject => {
+          if (!gradeData || Array.isArray(gradeData[subject])) {
+            selSubject.add(new Option(`${SUBJECT_MAP[subject]} (${subject})`, subject));
+          }
+        });
+      }
+      updateChapters();
+    }
+
+    function updateChapters() {
+      resetOptions(selChapter);
+      resetOptions(selLesson);
+      const gradeKey = GRADE_TO_KEY[selGrade.value];
+      if (!gradeKey) return;
+      const isTHCS = '6789'.includes(gradeKey);
+      const subject = isTHCS ? '' : selSubject.value;
+      if (!isTHCS && !subject) return;
+      chaptersFor(gradeKey, subject).forEach(chapter => {
+        selChapter.add(new Option(chapter.title, chapter.code));
+      });
+    }
+
+    function updateLessons() {
+      resetOptions(selLesson);
+      const gradeKey = GRADE_TO_KEY[selGrade.value];
+      if (!gradeKey || !selChapter.value) return;
+      const subject = '6789'.includes(gradeKey) ? '' : selSubject.value;
+      if (!'6789'.includes(gradeKey) && !subject) return;
+      const chapter = chaptersFor(gradeKey, subject)
+        .find(item => String(item.code) === selChapter.value);
+      if (chapter) {
+        (chapter.lessons || []).forEach(lesson => {
+          selLesson.add(new Option(lesson.title, lesson.code));
+        });
+      }
+    }
+
+    // Giữ các mục chọn và trạng thái lọc tương thích khi app được mở.
+    updateSubjects();
+
+    /* ========================================================
+       ĐẾM CÂU
+       ======================================================== */
+
+    inputEl.addEventListener('input', () => {
+      const text =
+        inputEl.value;
+
+      const count = (
+        text.match(
+          /\\begin\{(ex|bt|vd)\}/gi
+        ) || []
+      ).length;
+
+      inBlockCountEl.innerText =
+        count + ' câu';
+    });
+
+    /* ========================================================
+       CÁC NÚT XỬ LÝ
+       ======================================================== */
+
+    btnRun.addEventListener(
+      'click',
+      () => runProcess(true, false, false)
+    );
+
+    btnRunNoSub.addEventListener(
+      'click',
+      () => runProcess(false, false, false)
+    );
+
+    btnRunNoSubIgnoreId.addEventListener(
+      'click',
+      () => runProcess(
+        false,
+        false,
+        true,
+        true
+      )
+    );
+
+    btnCleanId.addEventListener(
+      'click',
+      runCleanIdProcess
+    );
+
+    btnIgnoreId.addEventListener(
+      'click',
+      () => runProcess(true, false, true)
+    );
+
+    btnRemove.addEventListener(
+      'click',
+      removeLoigiai
+    );
+
+    function clearInput() {
+      inputEl.value = '';
+      outputEl.value = '';
+      errorEl.value = '';
+
+      inBlockCountEl.innerText =
+        '0 câu';
+
+      outBlockCountEl.innerText =
+        '0 câu';
+
+      errBlockCountEl.innerText =
+        '0 câu';
+
+      statusText.innerText =
+        'Đã xóa toàn bộ dữ liệu';
+    }
+
+    function copyOutput(type) {
+      const target =
+        type === 'valid'
+          ? outputEl
+          : errorEl;
+
+      if (!target.value) {
+        return;
+      }
+
+      target.select();
+
+      document.execCommand('copy');
+
+      statusText.innerText =
+        type === 'valid'
+          ? 'Đã copy kết quả chuẩn!'
+          : 'Đã copy danh sách lỗi!';
+    }
+
+    /* ========================================================
+       CHUẨN HÓA \choiceTF
+       ======================================================== */
+
+    function normalizeChoiceTFCommand(text) {
+      if (!text) {
+        return '';
+      }
+
+      return text.replace(
+        /\\choiceTF(?![A-Za-z@])(?!(?:[ \t\r\n]*)\[)/g,
+        '\\choiceTF[t]'
+      );
+    }
+
+    function normalizeChoiceTFInBlocks(text) {
+      if (!text) {
+        return '';
+      }
+
+      const blockRegex =
+        /\\begin\{(ex|bt|vd)\}[\s\S]*?\\end\{\1\}/gi;
+
+      return text.replace(
+        blockRegex,
+        block => normalizeChoiceTFCommand(block)
+      );
+    }
+
+    /* ========================================================
+       NHẬN DIỆN 4 LOẠI CÂU
+       ======================================================== */
+
+    function detectBlockType(content) {
+      if (!content) {
+        return 'Others';
+      }
+
+      /*
+       * Chỉ xét phần đề trước \loigiai.
+       * Tránh việc lời giải chứa \choice / \shortans làm nhận sai.
+       */
+      const solutionMatch =
+        /\\loigiai\s*\{/.exec(content);
+
+      const questionPart =
+        solutionMatch
+          ? content.substring(
+              0,
+              solutionMatch.index
+            )
+          : content;
+
+      /*
+       * Phải kiểm tra \choiceTF trước \choice.
+       */
+      if (
+        /\\choiceTF(?![A-Za-z@])/.test(
+          questionPart
+        )
+      ) {
+        return 'F';
+      }
+
+      if (
+        /\\choice(?!TF)(?![A-Za-z@])/.test(
+          questionPart
+        )
+      ) {
+        return 'C';
+      }
+
+      if (
+        /\\shortans(?![A-Za-z@])/.test(
+          questionPart
+        )
+      ) {
+        return 'T';
+      }
+
+      return 'Others';
+    }
+
+    /* ========================================================
+       XÓA ID
+       ======================================================== */
+
+    function runCleanIdProcess() {
+      let raw =
+        inputEl.value;
+
+      if (!raw.trim()) {
+        statusText.innerText =
+          'Vui lòng nhập nội dung!';
+
+        return;
+      }
+
+      spinnerClean.style.display =
+        'block';
+
+      btnCleanId.style.opacity =
+        '0.8';
+
+      statusText.innerText =
+        'Đang xử lý...';
+
+      setTimeout(() => {
+        try {
+          const targetEnv =
+            currentTargetEnv;
+
+          let text =
+            raw.replace(
+              /\\begin\{(vd|bt|ex)\}/gi,
+              `\\begin{${targetEnv}}`
+            );
+
+          text =
+            text.replace(
+              /\\end\{(vd|bt|ex)\}/gi,
+              `\\end{${targetEnv}}`
+            );
+
+          const regex =
+            new RegExp(
+              `(\\\\begin\\{${targetEnv}\\})([^\\n]*)`,
+              'gi'
+            );
+
+          let result =
+            text.replace(
+              regex,
+              (
+                match,
+                beginTag,
+                afterBegin
+              ) => {
+                let cleaned = stripLeadingIDTokens(afterBegin);
+
+                cleaned =
+                  cleaned.replace(
+                    /^\s*%\s*$/,
+                    ''
+                  );
+
+                return beginTag + cleaned;
+              }
+            );
+
+          result =
+            cleanExtraClosingBracesBeforeEnd(
+              result,
+              targetEnv
+            );
+
+          result =
+            normalizeChoiceTFInBlocks(
+              result
+            );
+
+          let removedDupCount = 0;
+
+          if (deduplicateEnabled) {
+            const rawBlockRegex = new RegExp(
+              `\\\\begin\\{${targetEnv}\\}[\\s\\S]*?\\\\end\\{${targetEnv}\\}`,
+              'gi'
+            );
+            const rawMatches = result.match(rawBlockRegex);
+            if (rawMatches && rawMatches.length > 1) {
+              const tempBlocks = rawMatches.map(b => {
+                const inner = b
+                  .replace(new RegExp(`^\\\\begin\\{${targetEnv}\\}`, 'i'), '')
+                  .replace(new RegExp(`\\\\end\\{${targetEnv}\\}$`, 'i'), '');
+                return {
+                  raw: b,
+                  hash: simpleHash(inner)
+                };
+              });
+              const deduped = removeDuplicates(tempBlocks);
+              removedDupCount = tempBlocks.length - deduped.length;
+              result = deduped.map(item => item.raw).join('\n\n');
+            }
+          }
+
+          const endRegex =
+            new RegExp(
+              `(\\\\end\\{${targetEnv}\\})\\s*`,
+              'gi'
+            );
+
+          result =
+            result.replace(
+              endRegex,
+              '$1\n\n'
+            );
+
+          outputEl.value =
+            result.trim();
+
+          errorEl.value = '';
+
+          const count = (
+            result.match(
+              new RegExp(
+                `\\\\begin\\{${targetEnv}\\}`,
+                'gi'
+              )
+            ) || []
+          ).length;
+
+          outBlockCountEl.innerText =
+            count + ' câu';
+
+          errBlockCountEl.innerText =
+            '0 câu';
+
+          const dupMsg =
+            deduplicateEnabled && removedDupCount > 0
+              ? ` (Đã lọc bỏ ${removedDupCount} câu trùng >=99%)`
+              : '';
+
+          statusText.innerText =
+            'Đã xóa ID, giữ nguyên cấu trúc gốc!' + dupMsg;
+        } catch (error) {
+          console.error(error);
+
+          statusText.innerText =
+            'Lỗi hệ thống!';
+        } finally {
+          spinnerClean.style.display =
+            'none';
+
+          btnCleanId.style.opacity =
+            '1';
+        }
+      }, 200);
+    }
+
+    /* ========================================================
+       CHUẨN HÓA ID
+       ======================================================== */
+
+    function normalizeID(rawStr) {
+      // Cố ý không sửa: chế độ nạp đề CHỈ NHẬN đúng khuôn gốc.
+      return typeof rawStr === 'string' ? rawStr : '';
+    }
+
+    function validateIDCombined(idStr) {
+      const info = parseStrictID(idStr);
+      if (!info) {
+        return { valid: false, reason:
+          'ID sai khuôn: lớp 6-9 [6-C1-1-1-(N)]; lớp 10-12 [0D1N1-1]' };
+      }
+      // TẮT BẬT LỌC không được làm ID không có trong taxonomy trở thành hợp lệ.
+      const pathResult = findCurriculumPath(info);
+      if (!pathResult.valid) return pathResult;
+      const filterResult = checkFilters(info);
+      if (!filterResult.valid) return filterResult;
+      return { valid: true, info, path: pathResult };
+    }
+
+    /* ========================================================
+       XỬ LÝ \immini
+       ======================================================== */
+
+    function cleanImminiPlaceholderLineBreaks(text) {
+      if (!text) {
+        return '';
+      }
+
+      let result =
+        text;
+
+      result =
+        result.replace(
+          /(___IMMINI_\d+___)[ \t]*\\\\[ \t]*(?=(?:%[^\r\n]*)?(?:\r?\n|$))/g,
+          '$1'
+        );
+
+      result =
+        result.replace(
+          /(___IMMINI_\d+___)[ \t]*\r?\n[ \t]*\\\\[ \t]*(?=(?:%[^\r\n]*)?(?:\r?\n|$))/g,
+          '$1\n'
+        );
+
+      return result;
+    }
+
+    function autoAddLineBreaks(text) {
+      if (!text) {
+        return '';
+      }
+
+      text =
+        cleanImminiPlaceholderLineBreaks(
+          text
+        );
+
+      text =
+        text.replace(
+          /\\\\{2,}/g,
+          '\\\\'
+        );
+
+      const lines =
+        text.split('\n');
+
+      const result = [];
+
+      const envPattern =
+        /(listEX|tikzpicture|minipage|note|nx|center|enumEX|enumEX\*?|itemize|enumerate|itemchoice|multicols|eqnarray\*?|align\*?|equation\*?|cases\*?|aligned\*?|gathered\*?|gather\*?|tabular|array|matrix|pmatrix|bmatrix|vmatrix|Vmatrix)/i;
+
+      const beginRegex =
+        new RegExp(
+          `\\\\begin\\{${envPattern.source}\\}`,
+          'i'
+        );
+
+      const endRegex =
+        new RegExp(
+          `\\\\end\\{${envPattern.source}\\}`,
+          'i'
+        );
+
+      const nextLineBeginRegex =
+        new RegExp(
+          `^\\s*\\\\begin\\{${envPattern.source}\\}`,
+          'i'
+        );
+
+      const displayMathRegex =
+        /^\s*(\$\$|\\\[|%%).+(\$\$|\\\]|%%)\s*$/;
+
+      let lastNonEmptyIndex =
+        -1;
+
+      for (
+        let index =
+          lines.length - 1;
+        index >= 0;
+        index--
+      ) {
+        if (
+          lines[index].trim().length > 0
+        ) {
+          lastNonEmptyIndex =
+            index;
+
+          break;
+        }
+      }
+
+      let listDepth = 0;
+
+      for (
+        let index = 0;
+        index < lines.length;
+        index++
+      ) {
+        const line =
+          lines[index];
+
+        const trimmed =
+          line.trimEnd();
+
+        const hasBegin =
+          beginRegex.test(line);
+
+        const hasEnd =
+          endRegex.test(line);
+
+        const isDisplayMath =
+          displayMathRegex.test(trimmed);
+
+        const isImminiPlaceholder =
+          /___IMMINI_\d+___/.test(
+            trimmed
+          );
+
+        const isDirectImminiLine =
+          /^\s*\\immini(?:\s|\[|\{)/.test(
+            trimmed
+          );
+
+        let nextLineIsDisplayMath =
+          false;
+
+        if (
+          index < lines.length - 1
+        ) {
+          const nextLineTrimmed =
+            lines[index + 1].trimEnd();
+
+          if (
+            displayMathRegex.test(
+              nextLineTrimmed
+            )
+          ) {
+            nextLineIsDisplayMath =
+              true;
+          }
+        }
+
+        if (hasBegin) {
+          listDepth++;
+        }
+
+        let shouldAdd =
+          true;
+
+        let finalLine =
+          trimmed;
+
+        if (trimmed.length === 0) {
+          shouldAdd = false;
+          finalLine = line;
+        } else if (
+          index === lastNonEmptyIndex
+        ) {
+          shouldAdd = false;
+
+          finalLine =
+            trimmed.replace(
+              /(\s*\\\\)+\s*$/,
+              ''
+            );
+        } else if (
+          isImminiPlaceholder ||
+          isDirectImminiLine
+        ) {
+          shouldAdd = false;
+
+          finalLine =
+            trimmed.replace(
+              /[ \t]*\\\\[ \t]*(?=(?:%[^\r\n]*)?$)/,
+              ''
+            );
+        } else if (listDepth > 0) {
+          shouldAdd = false;
+          finalLine = line;
+        } else if (
+          index < lines.length - 1 &&
+          nextLineBeginRegex.test(
+            lines[index + 1]
+          )
+        ) {
+          shouldAdd = false;
+        } else if (
+          /\\\\\s*$/.test(trimmed)
+        ) {
+          shouldAdd = false;
+        } else if (isDisplayMath) {
+          shouldAdd = false;
+        } else if (
+          nextLineIsDisplayMath
+        ) {
+          shouldAdd = false;
+        }
+
+        if (shouldAdd) {
+          result.push(
+            finalLine + ' \\\\'
+          );
+        } else {
+          result.push(finalLine);
+        }
+
+        if (hasEnd) {
+          listDepth--;
+
+          if (listDepth < 0) {
+            listDepth = 0;
+          }
+        }
+      }
+
+      return result.join('\n');
+    }
+
+    /* ========================================================
+       XÓA LỜI GIẢI
+       ======================================================== */
+
+    function removeLoigiai() {
+      let text =
+        inputEl.value;
+
+      if (!text) {
+        statusText.innerText =
+          'Không có dữ liệu!';
+
+        return;
+      }
+
+      text =
+        text.replace(
+          /^\s*%.*(\(Clone\)|\((NB|TH|VD|VDC|Clone)\s*-\s*Mức).*$/gmi,
+          ''
+        );
+
+      text =
+        text.replace(
+          /^\s*[\r\n]/gm,
+          ''
+        );
+
+      let loopCount = 0;
+
+      while (loopCount < 5000) {
+        const match =
+          /\\loigiai\s*\{/.exec(text);
+
+        if (!match) {
+          break;
+        }
+
+        const start =
+          match.index;
+
+        const open =
+          start +
+          match[0].length -
+          1;
+
+        const end =
+          findClosingBraceIndex(
+            text,
+            open
+          );
+
+        if (end !== -1) {
+          text =
+            text.substring(
+              0,
+              start
+            ) +
+            text.substring(
+              end + 1
+            );
+        } else {
+          break;
+        }
+
+        loopCount++;
+      }
+
+      text =
+        cleanExtraClosingBracesBeforeEnd(
+          text,
+          'ex|bt|vd'
+        );
+
+      text =
+        normalizeChoiceTFInBlocks(
+          text
+        );
+
+      outputEl.value =
+        text;
+
+      const count = (
+        text.match(
+          /\\begin\{(ex|bt|vd)\}/gi
+        ) || []
+      ).length;
+
+      outBlockCountEl.innerText =
+        count + ' câu';
+
+      statusText.innerText =
+        'Đã xóa lời giải và dọn rác.';
+    }
+
+    /* ========================================================
+       4 SUBSUBSECTION CỐ ĐỊNH
+       ======================================================== */
+
+    function getSubsubHeader(type) {
+      if (type === 'C') {
+        return '\\subsubsection{Câu trắc nghiệm nhiều phương án lựa chọn}';
+      }
+
+      if (type === 'F') {
+        return '\\subsubsection{Câu trắc nghiệm đúng sai}';
+      }
+
+      if (type === 'T') {
+        return '\\subsubsection{Câu trắc nghiệm trả lời ngắn}';
+      }
+
+      if (type === 'Others') {
+        return '\\subsubsection{Câu tự luận}';
+      }
+
+      return '';
+    }
+
+    function buildGroupedSubOutput(
+      groups,
+      targetEnv,
+      shouldIncludeSetCounter
+    ) {
+      const groupOrder = [
+        'C',
+        'F',
+        'T',
+        'Others'
+      ];
+
+      const separator =
+        '%====================================================';
+
+      const chunks = [];
+
+      groupOrder.forEach(type => {
+        const blocks =
+          groups[type] || [];
+
+        if (blocks.length === 0) {
+          return;
+        }
+
+        const header =
+          getSubsubHeader(type);
+
+        const parts = [];
+
+        parts.push(header);
+
+        if (shouldIncludeSetCounter) {
+          parts.push(
+            `\\setcounter{${targetEnv}}{0}`
+          );
+        }
+
+        parts.push(
+          blocks
+            .map(block => block.raw)
+            .join('\n\n')
+        );
+
+        chunks.push(
+          parts.join('\n')
+        );
+      });
+
+      return chunks.join(
+        `\n\n${separator}\n`
+      );
+    }
+
+    /* ========================================================
+       HÀM XỬ LÝ CHÍNH
+       ======================================================== */
+
+    function runProcess(
+      includeHeaders,
+      cleanIdMode = false,
+      ignoreIdMode = false,
+      forceOriginalOrder = false
+    ) {
+      let raw =
+        inputEl.value;
+
+      if (!raw.trim()) {
+        statusText.innerText =
+          'Vui lòng nhập nội dung!';
+
+        return;
+      }
+
+      const sortMode =
+        sortPriorityEl.value;
+
+      const targetEnv =
+        currentTargetEnv;
+
+      const preserveOriginalOrder =
+        forceOriginalOrder ||
+        keepOriginalOrder;
+
+      const shouldIncludeSetCounter =
+        setCounterEnabled;
+
+      raw =
+        raw
+          .replace(
+            /\\begin\{(vd|bt|ex)\}/gi,
+            '\\begin{ex}'
+          )
+          .replace(
+            /\\end\{(vd|bt|ex)\}/gi,
+            '\\end{ex}'
+          );
+
+      raw =
+        raw.replace(
+          /^\s*%.*(\(Clone\)|\((NB|TH|VD|VDC|Clone)\s*[-–]\s*Mức).*$/gmi,
+          ''
+        );
+
+      raw =
+        raw.replace(
+          /^\s*[\r\n]/gm,
+          ''
+        );
+
+      raw =
+        cleanExtraClosingBracesBeforeEnd(
+          raw,
+          'ex'
+        );
+
+      raw =
+        normalizeChoiceTFInBlocks(
+          raw
+        );
+
+      const isNoSubIgnoreIdMode =
+        !includeHeaders &&
+        ignoreIdMode &&
+        forceOriginalOrder;
+
+      let currentBtn;
+      let currentSpinner;
+
+      if (cleanIdMode) {
+        currentBtn =
+          btnCleanId;
+
+        currentSpinner =
+          spinnerClean;
+
+      } else if (isNoSubIgnoreIdMode) {
+        currentBtn =
+          btnRunNoSubIgnoreId;
+
+        currentSpinner =
+          spinnerNoSubIgnoreId;
+
+      } else if (ignoreIdMode) {
+        currentBtn =
+          btnIgnoreId;
+
+        currentSpinner =
+          spinnerIgnore;
+
+      } else if (includeHeaders) {
+        currentBtn =
+          btnRun;
+
+        currentSpinner =
+          spinner;
+
+      } else {
+        currentBtn =
+          btnRunNoSub;
+
+        currentSpinner =
+          spinnerNoSub;
+      }
+
+      currentSpinner.style.display =
+        'block';
+
+      currentBtn.style.opacity =
+        '0.8';
+
+      if (includeHeaders) {
+        statusText.innerText =
+          preserveOriginalOrder
+            ? 'Đang gom 4 nhóm SUB và giữ thứ tự trong từng nhóm...'
+            : 'Đang gom 4 nhóm SUB và sắp xếp theo ID...';
+      } else if (isNoSubIgnoreIdMode) {
+        statusText.innerText =
+          'Đang xử lý NO SUB + BỎ ID + GIỮ THỨ TỰ...';
+      } else {
+        statusText.innerText =
+          'Đang xử lý...';
+      }
+
+      setTimeout(() => {
+        try {
+          const blocks =
+            parseAndFormatBlocks(
+              raw,
+              cleanIdMode,
+              ignoreIdMode,
+              targetEnv
+            );
+
+          const totalBeforeDedup = blocks.length;
+
+          const uniqueBlocks =
+            removeDuplicates(
+              blocks
+            );
+
+          const removedDupCount =
+            totalBeforeDedup - uniqueBlocks.length;
+
+          /*
+           * C      = \choice
+           * F      = \choiceTF / \choiceTF[t]
+           * T      = \shortans
+           * Others = tự luận
+           */
+          const groups = {
+            C: [],
+            F: [],
+            T: [],
+            Others: [],
+            ERR: []
+          };
+
+          uniqueBlocks.forEach(block => {
+            if (block.isError) {
+              groups.ERR.push(
+                block
+              );
+
+              return;
+            }
+
+            if (
+              block.type === 'C' ||
+              block.type === 'F' ||
+              block.type === 'T'
+            ) {
+              groups[
+                block.type
+              ].push(
+                block
+              );
+            } else {
+              groups.Others.push(
+                block
+              );
+            }
+          });
+
+          /* ==================================================
+             ĐỌC ID ĐỂ SORT
+             ================================================== */
+
+          /* ==================================================
+             HÀM SORT
+             ================================================== */
+
+          const sorter =
+            (blockA, blockB) => {
+              const infoA =
+                parseSortInfo(
+                  blockA.idStr
+                );
+
+              const infoB =
+                parseSortInfo(
+                  blockB.idStr
+                );
+
+              if (
+                infoA.cls !==
+                infoB.cls
+              ) {
+                return (
+                  infoA.cls -
+                  infoB.cls
+                );
+              }
+
+              if (
+                infoA.subjRank !==
+                infoB.subjRank
+              ) {
+                return (
+                  infoA.subjRank -
+                  infoB.subjRank
+                );
+              }
+
+              if (
+                infoA.chapter !==
+                infoB.chapter
+              ) {
+                return (
+                  infoA.chapter -
+                  infoB.chapter
+                );
+              }
+
+              if (
+                infoA.lesson !==
+                infoB.lesson
+              ) {
+                return (
+                  infoA.lesson -
+                  infoB.lesson
+                );
+              }
+
+              if (
+                sortMode ===
+                'type_level'
+              ) {
+                if (
+                  infoA.type !==
+                  infoB.type
+                ) {
+                  return (
+                    infoA.type -
+                    infoB.type
+                  );
+                }
+
+                if (
+                  infoA.level !==
+                  infoB.level
+                ) {
+                  return (
+                    infoA.level -
+                    infoB.level
+                  );
+                }
+              } else {
+                if (
+                  infoA.level !==
+                  infoB.level
+                ) {
+                  return (
+                    infoA.level -
+                    infoB.level
+                  );
+                }
+
+                if (
+                  infoA.type !==
+                  infoB.type
+                ) {
+                  return (
+                    infoA.type -
+                    infoB.type
+                  );
+                }
+              }
+
+              return blockA.idStr.localeCompare(
+                blockB.idStr,
+                undefined,
+                {
+                  numeric: true,
+                  sensitivity: 'base'
+                }
+              );
+            };
+
+          /*
+           * GIỮ THỨ TỰ = TẮT
+           * -> sort trong từng nhóm.
+           *
+           * GIỮ THỨ TỰ = BẬT
+           * -> không sort.
+           */
+          if (!preserveOriginalOrder) {
+            [
+              'C',
+              'F',
+              'T',
+              'Others'
+            ].forEach(key => {
+              groups[key].sort(
+                sorter
+              );
+            });
+          }
+
+          let validLatex = '';
+          let errorLatex = '';
+
+          const validBlocksInOriginalOrder =
+            uniqueBlocks.filter(
+              block => !block.isError
+            );
+
+          const errorBlocksInOriginalOrder =
+            uniqueBlocks.filter(
+              block => block.isError
+            );
+
+          /* ==================================================
+             CLEAN ID
+             ================================================== */
+
+          if (cleanIdMode) {
+            const allBlocks =
+              preserveOriginalOrder
+                ? uniqueBlocks
+                : [
+                    ...groups.C,
+                    ...groups.F,
+                    ...groups.T,
+                    ...groups.Others,
+                    ...groups.ERR
+                  ];
+
+            validLatex =
+              allBlocks
+                .map(block => block.raw)
+                .join('\n\n');
+
+          /* ==================================================
+             CÓ SUB
+             ================================================== */
+
+          } else if (includeHeaders) {
+            validLatex =
+              buildGroupedSubOutput(
+                groups,
+                targetEnv,
+                shouldIncludeSetCounter
+              );
+
+            errorLatex =
+              errorBlocksInOriginalOrder
+                .map(formatErrorBlock)
+                .join('\n\n');
+
+          /* ==================================================
+             NO SUB + GIỮ THỨ TỰ
+             ================================================== */
+
+          } else if (
+            preserveOriginalOrder
+          ) {
+            validLatex =
+              validBlocksInOriginalOrder
+                .map(block => block.raw)
+                .join('\n\n');
+
+            errorLatex =
+              errorBlocksInOriginalOrder
+                .map(formatErrorBlock)
+                .join('\n\n');
+
+          /* ==================================================
+             NO SUB + SORT
+             ================================================== */
+
+          } else {
+            validLatex =
+              [
+                ...groups.C,
+                ...groups.F,
+                ...groups.T,
+                ...groups.Others
+              ]
+                .map(block => block.raw)
+                .join('\n\n');
+
+            errorLatex =
+              groups.ERR
+                .map(formatErrorBlock)
+                .join('\n\n');
+          }
+
+          validLatex =
+            normalizeChoiceTFInBlocks(
+              validLatex
+            );
+
+          errorLatex =
+            normalizeChoiceTFInBlocks(
+              errorLatex
+            );
+
+          outputEl.value =
+            validLatex.trim();
+
+          errorEl.value =
+            errorLatex.trim();
+
+          const validCount =
+            groups.C.length +
+            groups.F.length +
+            groups.T.length +
+            groups.Others.length;
+
+          outBlockCountEl.innerText =
+            validCount + ' câu';
+
+          errBlockCountEl.innerText =
+            groups.ERR.length + ' câu';
+
+          const dupReport =
+            deduplicateEnabled
+              ? ` (Đã lọc bỏ ${removedDupCount} câu trùng >=99%)`
+              : ' (Tắt lọc trùng)';
+
+          if (isNoSubIgnoreIdMode) {
+            statusText.innerText =
+              `Hoàn tất! Bỏ qua ID, giữ nguyên thứ tự ${validCount} câu, không chèn subsubsection.${dupReport}`;
+
+          } else if (includeHeaders) {
+            const counterStatus =
+              shouldIncludeSetCounter
+                ? `có \\setcounter{${targetEnv}}{0}`
+                : 'không có setcounter';
+
+            if (preserveOriginalOrder) {
+              statusText.innerText =
+                `Hoàn tất! Đã gom 4 nhóm SUB cố định, giữ thứ tự trong từng nhóm (${validCount} câu), ${counterStatus}.${dupReport}`;
+            } else {
+              statusText.innerText =
+                `Hoàn tất! Đã gom 4 nhóm SUB cố định và sắp xếp từng nhóm theo ID (${validCount} câu), ${counterStatus}.${dupReport}`;
+            }
+
+          } else if (
+            preserveOriginalOrder
+          ) {
+            statusText.innerText =
+              `Xử lý hoàn tất! Đã giữ nguyên thứ tự ${validCount} câu, không chèn subsubsection.${dupReport}`;
+
+          } else {
+            statusText.innerText =
+              `Xử lý hoàn tất! (${validCount} câu hợp lệ)${dupReport}`;
+          }
+
+        } catch (error) {
+          console.error(error);
+
+          statusText.innerText =
+            'Lỗi hệ thống!';
+        } finally {
+          currentSpinner.style.display =
+            'none';
+
+          currentBtn.style.opacity =
+            '1';
+        }
+      }, 200);
+    }
+
+    /* ========================================================
+       BỎ QUA KHOẢNG TRẮNG VÀ COMMENT
+       ======================================================== */
+
+    function skipIgnorable(
+      text,
+      startIndex
+    ) {
+      let index =
+        startIndex;
+
+      while (
+        index < text.length
+      ) {
+        const character =
+          text[index];
+
+        if (/\s/.test(character)) {
+          index++;
+          continue;
+        }
+
+        if (character === '%') {
+          while (
+            index < text.length &&
+            text[index] !== '\n'
+          ) {
+            index++;
+          }
+
+          continue;
+        }
+
+        break;
+      }
+
+      return index;
+    }
+
+    /* ========================================================
+       MASK \immini
+       ======================================================== */
+
+    function maskImmini(text) {
+      const placeholders = [];
+
+      let loopCount = 0;
+
+      while (loopCount < 1000) {
+        loopCount++;
+
+        const startIndex =
+          text.indexOf('\\immini');
+
+        if (startIndex === -1) {
+          break;
+        }
+
+        const afterCommand =
+          text.charAt(
+            startIndex + 7
+          );
+
+        if (
+          /[a-zA-Z]/.test(
+            afterCommand
+          )
+        ) {
+          const safeKey =
+            '___SKIP_IMMINI_FALSE_ALARM___';
+
+          text =
+            text.substring(
+              0,
+              startIndex
+            ) +
+            safeKey +
+            text.substring(
+              startIndex + 7
+            );
+
+          continue;
+        }
+
+        let cursor =
+          startIndex + 7;
+
+        cursor =
+          skipIgnorable(
+            text,
+            cursor
+          );
+
+        if (
+          cursor < text.length &&
+          text[cursor] === '['
+        ) {
+          while (
+            cursor < text.length &&
+            text[cursor] !== ']'
+          ) {
+            cursor++;
+          }
+
+          if (
+            cursor < text.length
+          ) {
+            cursor++;
+          }
+        }
+
+        cursor =
+          skipIgnorable(
+            text,
+            cursor
+          );
+
+        if (
+          cursor < text.length &&
+          text[cursor] === '{'
+        ) {
+          const closeIndex =
+            findClosingBraceIndex(
+              text,
+              cursor
+            );
+
+          if (closeIndex === -1) {
+            break;
+          }
+
+          cursor =
+            closeIndex + 1;
+        } else {
+          const safeKey =
+            '___SKIP_IMMINI_BAD_FMT___';
+
+          text =
+            text.substring(
+              0,
+              startIndex
+            ) +
+            safeKey +
+            text.substring(
+              startIndex + 7
+            );
+
+          continue;
+        }
+
+        cursor =
+          skipIgnorable(
+            text,
+            cursor
+          );
+
+        if (
+          cursor < text.length &&
+          text[cursor] === '{'
+        ) {
+          const closeIndex =
+            findClosingBraceIndex(
+              text,
+              cursor
+            );
+
+          if (closeIndex === -1) {
+            break;
+          }
+
+          cursor =
+            closeIndex + 1;
+        } else {
+          const safeKey =
+            '___SKIP_IMMINI_BAD_FMT___';
+
+          text =
+            text.substring(
+              0,
+              startIndex
+            ) +
+            safeKey +
+            text.substring(
+              startIndex + 7
+            );
+
+          continue;
+        }
+
+        const fullBlock =
+          text.substring(
+            startIndex,
+            cursor
+          );
+
+        const key =
+          `___IMMINI_${placeholders.length}___`;
+
+        placeholders.push({
+          key,
+          val: fullBlock
+        });
+
+        text =
+          text.substring(
+            0,
+            startIndex
+          ) +
+          key +
+          text.substring(
+            cursor
+          );
+      }
+
+      return {
+        text,
+        placeholders
+      };
+    }
+
+    /* ========================================================
+       TÌM NGOẶC ĐÓNG
+       ======================================================== */
+
+    function findClosingBraceIndex(
+      text,
+      openIndex
+    ) {
+      let balance = 0;
+      let inComment = false;
+      let isEscaped = false;
+
+      for (
+        let index = openIndex;
+        index < text.length;
+        index++
+      ) {
+        const character =
+          text[index];
+
+        if (inComment) {
+          if (character === '\n') {
+            inComment = false;
+          }
+
+          continue;
+        }
+
+        if (isEscaped) {
+          isEscaped = false;
+          continue;
+        }
+
+        if (character === '\\') {
+          isEscaped = true;
+          continue;
+        }
+
+        if (character === '%') {
+          inComment = true;
+          continue;
+        }
+
+        if (character === '{') {
+          balance++;
+        } else if (
+          character === '}'
+        ) {
+          balance--;
+
+          if (balance === 0) {
+            return index;
+          }
+        }
+      }
+
+      return -1;
+    }
+
+    /* ========================================================
+       CÂN BẰNG NGOẶC
+       ======================================================== */
+
+    function getLatexBraceBalance(text) {
+      let balance = 0;
+      let inComment = false;
+      let isEscaped = false;
+
+      for (
+        let index = 0;
+        index < text.length;
+        index++
+      ) {
+        const character =
+          text[index];
+
+        if (inComment) {
+          if (character === '\n') {
+            inComment = false;
+          }
+
+          continue;
+        }
+
+        if (isEscaped) {
+          isEscaped = false;
+          continue;
+        }
+
+        if (character === '\\') {
+          isEscaped = true;
+          continue;
+        }
+
+        if (character === '%') {
+          inComment = true;
+          continue;
+        }
+
+        if (character === '{') {
+          balance++;
+        } else if (
+          character === '}'
+        ) {
+          balance--;
+        }
+      }
+
+      return balance;
+    }
+
+    function removeTrailingExtraClosingBraces(
+      content
+    ) {
+      let result =
+        content;
+
+      let balance =
+        getLatexBraceBalance(
+          result
+        );
+
+      let safeLoop = 0;
+
+      while (
+        balance < 0 &&
+        safeLoop < 100
+      ) {
+        const before =
+          result;
+
+        result =
+          result.replace(
+            /[ \t\r\n]*\}[ \t\r\n]*$/g,
+            '\n'
+          );
+
+        if (result === before) {
+          break;
+        }
+
+        balance =
+          getLatexBraceBalance(
+            result
+          );
+
+        safeLoop++;
+      }
+
+      return result;
+    }
+
+    function cleanExtraClosingBracesBeforeEnd(
+      text,
+      envPattern = 'ex|bt|vd'
+    ) {
+      const safePattern =
+        envPattern.includes('|')
+          ? envPattern
+          : envPattern.replace(
+              /[.*+?^${}()|[\]\\]/g,
+              '\\$&'
+            );
+
+      const blockRegex =
+        new RegExp(
+          `(\\\\begin\\{(${safePattern})\\})([\\s\\S]*?)(\\\\end\\{\\2\\})`,
+          'gi'
+        );
+
+      return text.replace(
+        blockRegex,
+        (
+          match,
+          beginTag,
+          envName,
+          innerContent,
+          endTag
+        ) => {
+          const cleanedInner =
+            removeTrailingExtraClosingBraces(
+              innerContent
+            );
+
+          return (
+            beginTag +
+            cleanedInner +
+            endTag
+          );
+        }
+      );
+    }
+
+    /* ========================================================
+       FORMAT NỘI DUNG
+       ======================================================== */
+
+    function autoFormatContent(
+      fullContent,
+      type
+    ) {
+      const loigiaiMatch =
+        fullContent.match(
+          /(\\loigiai\s*\{)/
+        );
+
+      let questionBody = '';
+      let solutionContent = '';
+      let solutionWrapperStart = '';
+      let afterPart = '';
+      let hasSolution = false;
+
+      if (loigiaiMatch) {
+        const startIndex =
+          loigiaiMatch.index;
+
+        const openBraceIndex =
+          startIndex +
+          loigiaiMatch[0].length -
+          1;
+
+        const endIndex =
+          findClosingBraceIndex(
+            fullContent,
+            openBraceIndex
+          );
+
+        if (endIndex !== -1) {
+          hasSolution = true;
+
+          questionBody =
+            fullContent.substring(
+              0,
+              startIndex
+            );
+
+          solutionContent =
+            fullContent.substring(
+              openBraceIndex + 1,
+              endIndex
+            );
+
+          solutionWrapperStart =
+            fullContent.substring(
+              startIndex,
+              openBraceIndex + 1
+            );
+
+          afterPart =
+            fullContent.substring(
+              endIndex + 1
+            );
+        } else {
+          questionBody =
+            fullContent;
+        }
+      } else {
+        questionBody =
+          fullContent;
+      }
+
+      if (
+        questionBody.match(
+          /(?:^|\n)\s*a[\)\.]/i
+        ) &&
+        questionBody.match(
+          /(?:^|\n)\s*b[\)\.]/i
+        )
+      ) {
+        questionBody =
+          questionBody.replace(
+            /(?:^|\n)(\s*)a[\)\.]/i,
+            '\n$1\\begin{listEX}\n$1\\item '
+          );
+
+        questionBody =
+          questionBody.replace(
+            /(?:^|\n)(\s*)([b-d])[\)\.]/gi,
+            '\n$1\\item '
+          );
+
+        questionBody =
+          questionBody.trimEnd() +
+          '\n\\end{listEX}\n';
+      }
+
+      questionBody =
+        questionBody.replace(
+          /\{[A-D]\.\s*/g,
+          '{'
+        );
+
+      questionBody =
+        normalizeChoiceTFCommand(
+          questionBody
+        );
+
+      if (!hasSolution) {
+        return questionBody;
+      }
+
+      if (
+        fullContent.includes(
+          '\\choiceTF'
+        ) ||
+        type === 'F'
+      ) {
+        if (
+          !solutionContent.includes(
+            '\\begin{itemchoice}'
+          )
+        ) {
+          if (
+            solutionContent.match(
+              /(?:^|\s)a[\)\.]/i
+            )
+          ) {
+            const tempInner =
+              solutionContent
+                .replace(
+                  /(?:^|\s|\n)(?:a[\)\.])/i,
+                  '\n\\itemch '
+                )
+                .replace(
+                  /(?:^|\s|\n)(?:[b-d][\)\.])/gi,
+                  '\n\\itemch '
+                );
+
+            solutionContent =
+              '\n\\begin{itemchoice}' +
+              tempInner +
+              '\n\\end{itemchoice}\n';
+          }
+        }
+      }
+
+      solutionContent =
+        solutionContent.replace(
+          /\\begin\{tikzpicture\}([\s\S]*?)\\end\{tikzpicture\}/gi,
+          match => {
+            return match.replace(
+              /\\\\\s*$/gm,
+              ''
+            );
+          }
+        );
+
+      const maskedData =
+        maskImmini(
+          solutionContent
+        );
+
+      let maskedSolution =
+        cleanImminiPlaceholderLineBreaks(
+          maskedData.text
+        );
+
+      maskedSolution =
+        autoAddLineBreaks(
+          maskedSolution
+        );
+
+      maskedSolution =
+        cleanImminiPlaceholderLineBreaks(
+          maskedSolution
+        );
+
+      solutionContent =
+        maskedSolution;
+
+      maskedData.placeholders.forEach(
+        placeholder => {
+          solutionContent =
+            solutionContent.replace(
+              placeholder.key,
+              placeholder.val
+            );
+        }
+      );
+
+      solutionContent =
+        solutionContent
+          .replace(
+            /___SKIP_IMMINI_FALSE_ALARM___/g,
+            '\\immini'
+          )
+          .replace(
+            /___SKIP_IMMINI_BAD_FMT___/g,
+            '\\immini'
+          );
+
+      return (
+        questionBody +
+        solutionWrapperStart +
+        solutionContent.trimEnd() +
+        '\n}\n' +
+        afterPart.trim()
+      );
+    }
+
+    /* ========================================================
+       KIỂM TRA NỘI DUNG AI
+       ======================================================== */
+
+    function isAIHallucination(content) {
+      const aiMarkers = [
+        'dưới đây là',
+        'chào bạn',
+        'tôi đã sửa',
+        'lưu ý rằng',
+        'câu hỏi này',
+        'đáp án đúng là',
+        'here is the',
+        'let me know',
+        'i hope this helps',
+        'the correct answer'
+      ];
+
+      const lower =
+        content.toLowerCase();
+
+      if (
+        lower.includes('tikzpicture') ||
+        lower.includes('tkz-tab') ||
+        lower.includes('tabular') ||
+        lower.includes('aligned')
+      ) {
+        return false;
+      }
+
+      let hits = 0;
+
+      aiMarkers.forEach(marker => {
+        if (lower.includes(marker)) {
+          hits++;
+        }
+      });
+
+      return (
+        hits >= 2 &&
+        lower.length < 800
+      );
+    }
+
+    /* ========================================================
+       TÁCH BLOCK
+       ======================================================== */
+
+    function parseAndFormatBlocks(
+      text,
+      cleanIdMode = false,
+      ignoreIdMode = false,
+      targetEnv = 'ex'
+    ) {
+      const regex =
+        /\\begin\{ex\}((?:(?!\\begin\{ex\})[\s\S])*?)\\end\{ex\}/gi;
+
+      const results = [];
+
+      let match;
+
+      while (
+        (
+          match =
+            regex.exec(text)
+        ) !== null
+      ) {
+        try {
+          let innerContent =
+            match[1];
+
+          if (
+            isAIHallucination(
+              innerContent
+            )
+          ) {
+            continue;
+          }
+
+          innerContent =
+            normalizeChoiceTFCommand(
+              innerContent
+            );
+
+          innerContent =
+            innerContent.replace(
+              /\\end\{([^\}\r\n]+)\s*\n\s*\}/g,
+              '\\end{$1}'
+            );
+
+          innerContent =
+            removeTrailingExtraClosingBraces(
+              innerContent
+            );
+
+          const envsToClose = [
+            'listEX',
+            'itemize',
+            'enumerate',
+            'tikzpicture',
+            'multicols',
+            'itemchoice',
+            'cases',
+            'aligned'
+          ];
+
+          envsToClose.forEach(env => {
+            const beginCount = (
+              innerContent.match(
+                new RegExp(
+                  `\\\\begin\\{${env}\\}`,
+                  'gi'
+                )
+              ) || []
+            ).length;
+
+            const endCount = (
+              innerContent.match(
+                new RegExp(
+                  `\\\\end\\{${env}\\}`,
+                  'gi'
+                )
+              ) || []
+            ).length;
+
+            if (beginCount > endCount) {
+              const missing =
+                beginCount -
+                endCount;
+
+              for (
+                let index = 0;
+                index < missing;
+                index++
+              ) {
+                innerContent +=
+                  `\n\\end{${env}}`;
+              }
+            }
+          });
+
+          let braceBalance =
+            getLatexBraceBalance(
+              innerContent
+            );
+
+          if (braceBalance > 0) {
+            innerContent += '\n';
+
+            for (
+              let index = 0;
+              index < braceBalance;
+              index++
+            ) {
+              innerContent +=
+                '}\n';
+            }
+          } else if (
+            braceBalance < 0
+          ) {
+            innerContent =
+              removeTrailingExtraClosingBraces(
+                innerContent
+              );
+
+            braceBalance =
+              getLatexBraceBalance(
+                innerContent
+              );
+
+            if (braceBalance < 0) {
+              continue;
+            }
+          }
+
+          let idStr = '';
+          let isIdError = true;
+          let idErrorReason = '';
+          const candidate = extractLeadingID(innerContent);
+          idStr = candidate.idStr;
+          if (idStr) {
+            const check = validateIDCombined(idStr);
+            isIdError = !check.valid;
+            idErrorReason = check.reason || '';
+          } else {
+            idErrorReason = candidate.reason || 'Thiếu mã ID';
+          }
+
+          if (ignoreIdMode || cleanIdMode) {
+            isIdError = false;
+            idErrorReason = '';
+          }
+
+          const type =
+            detectBlockType(
+              innerContent
+            );
+
+          let formattedInner =
+            autoFormatContent(
+              innerContent,
+              type
+            );
+
+          formattedInner =
+            normalizeChoiceTFCommand(
+              formattedInner
+            );
+
+          formattedInner =
+            removeTrailingExtraClosingBraces(
+              formattedInner
+            );
+
+          const beginEnvironment =
+            /^\s*%\s*\[[^\]]+\]/.test(
+              formattedInner
+            )
+              ? `\\begin{${targetEnv}}`
+              : `\\begin{${targetEnv}}\n`;
+
+          let rawBlock =
+            beginEnvironment +
+            formattedInner.trim() +
+            `\n\\end{${targetEnv}}`;
+
+          rawBlock =
+            normalizeChoiceTFCommand(
+              rawBlock
+            );
+
+          results.push({
+            raw: rawBlock,
+            content: formattedInner,
+            type,
+            idStr,
+            hash: simpleHash(
+              formattedInner
+            ),
+            isError: isIdError,
+            errorReason: idErrorReason
+          });
+
+        } catch (error) {
+          console.error(
+            'Lỗi block:',
+            error
+          );
+        }
+      }
+
+      return results;
+    }
+
+    /* ========================================================
+       TẠO CHUỖI ĐẶC TRƯNG ĐỂ SO SÁNH ĐỘ GIỐNG NHAU (99% - 100%)
+       ======================================================== */
+
+    function extractQuestionBeforeLoigiai(str) {
+      if (!str) return '';
+      const match = /\\loigiai\s*\{/.exec(str);
+      if (match) {
+        return str.substring(0, match.index);
+      }
+      return str;
+    }
+
+    function simpleHash(str) {
+      if (!str) return '';
+
+      // 1. Chỉ lấy phần đề bài (trước \loigiai) để nhận diện câu hỏi chính xác
+      let qPart = extractQuestionBeforeLoigiai(str);
+
+      // 2. Xóa các thẻ ID hoặc nguồn ở đầu câu (ví dụ: %[2D1N1-1], [Nguồn...])
+      qPart = qPart.replace(/^\s*(?:%?\s*\[[^\]]*\]\s*)+/, '');
+
+      // 3. Xóa các dòng comment LaTeX (%)
+      qPart = qPart.replace(/(^|[^\\])%[^\r\n]*/g, '$1');
+
+      // 4. Đồng nhất lệnh \choiceTF[t] và \choiceTF
+      qPart = qPart.replace(/\\choiceTF\s*\[t\]/g, '\\choiceTF');
+
+      // 5. Loại bỏ toàn bộ khoảng trắng, xuống dòng và chuyển về chữ thường
+      return qPart.replace(/\s+/g, '').toLowerCase();
+    }
+
+    /*
+     * Kiểm tra 2 chuỗi chuẩn hóa có giống nhau >= threshold (mặc định 0.99 tức 99%) hay không.
+     * Sử dụng thuật toán khoảng cách chỉnh sửa Levenshtein có giới hạn (Bounded Levenshtein Distance)
+     * với độ phức tạp O(N * K) cực nhanh vì K (số ký tự sai khác tối đa 1%) rất nhỏ.
+     */
+    function isNearlyIdentical(s1, s2, threshold = 0.99) {
+      if (s1 === s2) return true;
+      if (!s1 || !s2) return false;
+
+      const len1 = s1.length;
+      const len2 = s2.length;
+      const maxLen = Math.max(len1, len2);
+
+      if (maxLen === 0) return true;
+
+      // Số ký tự khác biệt tối đa cho phép để đạt ngưỡng >= 99%
+      const maxAllowedDist = Math.floor(maxLen * (1 - threshold));
+
+      // Nếu chênh lệch độ dài lớn hơn mức cho phép -> chắc chắn < 99%
+      if (Math.abs(len1 - len2) > maxAllowedDist) {
+        return false;
+      }
+
+      // Nếu câu ngắn (< 100 ký tự) thì maxAllowedDist = 0 -> yêu cầu giống 100% (đã kiểm tra s1 === s2 ở trên)
+      if (maxAllowedDist === 0) {
+        return false;
+      }
+
+      // Cắt bỏ phần đầu (prefix) và phần đuôi (suffix) giống hệt nhau để tăng tốc tối đa
+      let start = 0;
+      while (start < len1 && start < len2 && s1[start] === s2[start]) {
+        start++;
+      }
+
+      let end1 = len1 - 1;
+      let end2 = len2 - 1;
+      while (end1 >= start && end2 >= start && s1[end1] === s2[end2]) {
+        end1--;
+        end2--;
+      }
+
+      const subLen1 = end1 - start + 1;
+      const subLen2 = end2 - start + 1;
+
+      if (subLen1 === 0) return subLen2 <= maxAllowedDist;
+      if (subLen2 === 0) return subLen1 <= maxAllowedDist;
+
+      // Bounded Levenshtein (Ukkonen's banded algorithm) trên đoạn khác biệt ở giữa
+      let prevRow = new Int32Array(subLen2 + 1);
+      let currRow = new Int32Array(subLen2 + 1);
+
+      for (let j = 0; j <= subLen2; j++) {
+        prevRow[j] = j <= maxAllowedDist ? j : maxAllowedDist + 1;
+      }
+
+      for (let i = 1; i <= subLen1; i++) {
+        currRow[0] = i <= maxAllowedDist ? i : maxAllowedDist + 1;
+
+        const minJ = Math.max(1, i - maxAllowedDist);
+        const maxJ = Math.min(subLen2, i + maxAllowedDist);
+
+        if (minJ > 1) {
+          currRow[minJ - 1] = maxAllowedDist + 1;
+        }
+
+        let rowMin = currRow[0];
+
+        for (let j = minJ; j <= maxJ; j++) {
+          const cost = s1[start + i - 1] === s2[start + j - 1] ? 0 : 1;
+          const val = Math.min(
+            prevRow[j] + 1,       // xóa
+            currRow[j - 1] + 1,   // chèn
+            prevRow[j - 1] + cost // thay thế
+          );
+          currRow[j] = val;
+          if (val < rowMin) {
+            rowMin = val;
+          }
+        }
+
+        if (maxJ < subLen2) {
+          currRow[maxJ + 1] = maxAllowedDist + 1;
+        }
+
+        // Dừng sớm nếu khoảng cách nhỏ nhất trên dòng vượt quá ngưỡng 1%
+        if (rowMin > maxAllowedDist) {
+          return false;
+        }
+
+        const temp = prevRow;
+        prevRow = currRow;
+        currRow = temp;
+      }
+
+      const distance = prevRow[subLen2];
+      return distance <= maxAllowedDist;
+    }
+
+    function removeDuplicates(blocks) {
+      // Nếu người dùng TẮT nút Lọc Trùng thì trả về nguyên vẹn danh sách câu hỏi
+      if (!deduplicateEnabled) {
+        return blocks;
+      }
+
+      const uniqueBlocks = [];
+      const exactSeen = new Set();
+
+      for (let i = 0; i < blocks.length; i++) {
+        const block = blocks[i];
+        // Luôn hiển thị mọi ID lỗi trong ô kiểm tra, kể cả câu trùng đề.
+        if (block.isError) {
+          uniqueBlocks.push(block);
+          continue;
+        }
+        const h = block.hash || '';
+
+        if (!h) {
+          uniqueBlocks.push(block);
+          continue;
+        }
+
+        // Kiểm tra trùng 100% siêu tốc qua Set
+        if (exactSeen.has(h)) {
+          continue;
+        }
+
+        // Kiểm tra trùng lặp từ 99% - 100% với các câu đã được giữ lại phía trước
+        let isDuplicate = false;
+        for (let j = 0; j < uniqueBlocks.length; j++) {
+          if (uniqueBlocks[j].isError) continue;
+          const existingHash = uniqueBlocks[j].hash || '';
+          if (!existingHash) continue;
+
+          if (isNearlyIdentical(h, existingHash, 0.99)) {
+            isDuplicate = true;
+            break;
+          }
+        }
+
+        if (!isDuplicate) {
+          exactSeen.add(h);
+          uniqueBlocks.push(block);
+        }
+      }
+
+      return uniqueBlocks;
+    }
+  </script>
+</body>
+</html>

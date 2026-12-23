@@ -1,0 +1,1888 @@
+\begin{ex}%[6-C8-36-1-(N)]
+Trên mặt của đồng hồ, vào lúc mấy giờ thì góc tạo bởi kim giờ và kim phút tạo với nhau một góc bẹt?
+	\choice
+		{9 giờ 15}
+		{12 giờ}
+		{3 giờ}
+		{\True 6 giờ}
+	\loigiai{
+		Lúc 6 giờ đúng, kim phút chỉ số $12$, kim giờ chỉ số $6$. Hai kim nằm trên hai tia đối nhau nên tạo thành góc bẹt.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(N)]
+Quan sát hình bên. Chọn câu sai:
+	\begin{center} %HÌNH 1
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (A) at (0.595,-3.255);
+			\coordinate (n) at (3.115,-0.490);
+			\coordinate (m) at (4.655,-3.255);
+			\coordinate (K) at ($(A)!5/9!(n)$);
+			\coordinate (H) at (4.095,-2.100);
+			\coordinate (I) at (2.345,-3.745);
+			% Các đường
+			\draw (A)--(K)--(n);
+			\draw (A)--(m);
+			\fill (K) circle (1.3pt);
+			\fill (H) circle (1.3pt);
+			\fill (I) circle (1.3pt);
+			\node[below left] at (A) {$A$};
+			\node[above left] at (K) {$K$};
+			\node[above] at (n) {$n$};
+			\node[below] at (m) {$m$};
+			\node[above] at (H) {$H$};
+			\node[left] at (I) {$I$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+		{Điểm $K$ không nằm trong góc $\widehat{mAn}$}
+		{Điểm $H$ nằm trong góc $\widehat{mAn}$}
+		{\True Điểm $K$ nằm trong góc $\widehat{mAn}$}
+		{Điểm $I$ không nằm trong góc $\widehat{mAn}$}
+	\loigiai{
+		Điểm nằm trong một góc không thuộc hai cạnh của góc.\\
+		Trên hình, $H$ ở miền trong, $I$ ở miền ngoài và $K$ thuộc cạnh $An$ của góc $\widehat{mAn}$. Vì vậy phát biểu cho rằng $K$ nằm trong góc là sai.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(N)]
+Quan sát tam giác $ABC$, có bao nhiêu góc ở trong hình?
+	\begin{center} %HÌNH 1
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (A) at (1.505,-0.665);
+			\coordinate (B) at (0.525,-3.360);
+			\coordinate (C) at (4.935,-3.360);
+			% Các đường
+			\draw (A)--(B)--(C)--(A);
+			\node[above] at (A) {$A$};
+			\node[below left] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+		{$1$}
+		{$2$}
+		{\True $3$}
+		{$4$}
+	\loigiai{
+		Mỗi góc là hình gồm hai tia chung gốc. Tại mỗi đỉnh của tam giác $ABC$ có hai cạnh tạo thành một góc.\\
+		Tam giác $ABC$ có ba góc là $\widehat{BAC}$, $\widehat{ABC}$ và $\widehat{ACB}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Chọn câu đúng trong các câu sau:
+	\choice
+		{\True Góc $\widehat{xOy}$ là hình gồm hai tia chung gốc $Ox$ và $Oy$}
+		{Góc $\widehat{xOy}$ là hình gồm hai tia chung gốc $A$ là tia $Ax$ và tia $Ay$}
+		{Góc $\widehat{xOy}$ có thể đọc là góc $\widehat{Oxy}$}
+		{Góc $\widehat{xOy}$ có thể đọc là góc $\widehat{yOx}$ và góc $\widehat{Oxy}$}
+	\loigiai{
+		Góc $\widehat{xOy}$ có đỉnh $O$ và hai cạnh là hai tia $Ox,Oy$. Tên góc phải có tên đỉnh đứng giữa.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(H)]
+Gọi $M$ là điểm nằm giữa hai điểm $A$ và $B$. Lấy điểm $O$ không nằm trên đường thẳng $AB$. Vẽ ba tia $OA$, $OB$, $OM$. Trong ba tia ấy, tia nào nằm giữa hai tia còn lại?
+	\choice
+		{tia $OA$}
+		{tia $OB$}
+		{\True tia $OM$ }
+		{Không có tia nào}
+	\loigiai{
+		Vì $O$ không thuộc đường thẳng $AB$ nên $OA,OB$ là hai tia khác nhau và không đối nhau.\\
+		Điểm $M$ nằm giữa $A,B$ nên tia $OM$ đi qua một điểm nằm giữa hai điểm $A,B$ thuộc hai cạnh của góc $\widehat{AOB}$. Do đó tia $OM$ nằm giữa hai tia $OA,OB$.
+		\begin{center} %HÌNH 2
+			\begin{tikzpicture}
+				\coordinate (M) at (0,0);
+				\coordinate (A) at (-2,0);
+				\coordinate (B) at (4,0);
+				\coordinate (O) at (2,2);
+				\draw[color=blue] (A)--(B);
+				\draw[color=blue] (O)--(A);
+				\draw[color=blue] (O)--(B);
+				\draw[color=blue] (O)--(M);
+				\fill[color=red] (A) circle (1.5pt) node[below, color=red]{$A$};
+				\fill[color=red] (M) circle (1.5pt) node[below, color=red]{$M$};
+				\fill[color=red] (B) circle (1.5pt) node[below, color=red]{$B$};
+				\fill[color=red] (O) circle (1.5pt) node[above, color=red]{$O$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(N)]
+Quan sát hình bên, có bao nhiêu góc có trong hình?
+	\begin{center} %HÌNH 1
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (O) at (4.130,-3.045);
+			\coordinate (a) at (0.280,-3.045);
+			\coordinate (b) at (1.890,-0.420);
+			\coordinate (c) at (6.405,-0.560);
+			% Các đường
+			\draw (a)--(O)--(b);
+			\draw (O)--(c);
+			\node at ($(O)+(-.47,.22)$) {$1$};
+			\node at ($(O)+(0,.45)$) {$2$};
+			\node[below] at (O) {$O$};
+			\node[below] at (a) {$a$};
+			\node[above] at (b) {$b$};
+			\node[above] at (c) {$c$};
+		\end{tikzpicture}
+	\end{center}
+	\choice
+		{$4$}
+		{\True $3$}
+		{$2$}
+		{$1$}
+	\loigiai{
+		Mỗi cặp hai tia phân biệt chung gốc tạo thành một góc.\\
+		Hình có ba tia $Oa,Ob,Oc$.\\
+		Ghép từng cặp tia được $\widehat{aOb}$, $\widehat{bOc}$, $\widehat{aOc}$.\\
+		Vậy có $3$ góc.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Điều kiện cần và đủ để một góc là góc bẹt là hai cạnh của góc đó là hai tia
+	\choice
+		{trùng nhau}
+		{nằm trên hai đường thẳng cắt nhau}
+		{chung gốc}
+		{\True đối nhau}
+	\loigiai{
+		Theo định nghĩa, góc bẹt là góc có hai cạnh là hai tia đối nhau: chúng chung gốc và đi về hai phía ngược nhau trên một đường thẳng.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(H)]
+Quan sát mặt đồng hồ dưới đây, những số nào nằm trong góc tạo bởi kim giờ và kim phút?
+	\begin{center} %HÌNH 3
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\begin{scope}[shift={(0.0,0)}]
+				\draw (0,0) circle (1.32);
+				\draw (0,0) circle (1.25);
+				\foreach \k in {1,...,60}{
+					\pgfmathsetmacro{\an}{90-6*\k}
+					\pgfmathsetmacro{\rr}{mod(\k,5)==0?1.09:1.19}
+					\draw (\an:1.25)--(\an:\rr);
+				}
+				\foreach \k in {1,...,12}{
+					\node[font=\scriptsize] at (90-30*\k:.94) {$\k$};
+				}
+				\draw[thick,->] (0,0)--(-217.5:.62);
+				\draw[->] (0,0)--(0:1.03);
+				\fill (0,0) circle (1pt);
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\choice
+		{\True $11;12;1;2$}
+		{$10;11;12;1;2;3$}
+		{$10;3$}
+		{$11;12;1;2;3$}
+	\loigiai{
+		Theo hình vẽ, kim giờ nằm giữa số $10$ và số $11$, kim phút chỉ số $3$. Các vạch số nằm trong góc nhỏ tạo bởi hai kim là $11{,}12{,}1{,}2$; vạch số $3$ nằm trên cạnh của góc, còn vạch số $10$ nằm ngoài góc, nên không tính hai vạch này.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(V)]
+Vẽ $10$ tia phân biệt $OA_1,OA_2,OA_3,\ldots,OA_{10}$. Khi đó trong hình có bao nhiêu góc?
+	\choice
+		{\True $45$ góc}
+		{$10$ góc}
+		{$20$ góc}
+		{$90$ góc}
+	\loigiai{
+		Mỗi cặp hai tia phân biệt chung gốc tạo thành một góc.\\
+		Mỗi tia trong $10$ tia ghép với $9$ tia còn lại được $9$ cặp.\\
+		Vì ghép tia thứ nhất với tia thứ hai cũng là ghép tia thứ hai với tia thứ nhất nên mỗi góc được đếm hai lần.\\
+		Số góc là
+		\begin{center}
+			$10\cdot9:2=90:2=45\text{ (góc)}.$
+		\end{center}
+		Vậy có $45$ góc.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Quan sát hình bên, phương án nào nêu đúng cả hai cách gọi tên góc bằng ba chữ cái?
+	\begin{center} %HÌNH 2
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\begin{scope}[shift={(0.0,0)}]
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (0:1.6300000000000001);
+				\draw (O)--(A);
+				\node[anchor=center,inner sep=1pt] at (0:1.79) {$A$};
+				\coordinate (B) at (45:1.6300000000000001);
+				\draw (O)--(B);
+				\node[anchor=center,inner sep=1pt] at (45:1.79) {$B$};
+				\node[below] at (O) {$O$};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\choice
+		{Góc $\widehat{AOB}$ và góc $\widehat{OAB}$}
+		{Góc $\widehat{BOA}$ và góc $\widehat{ABO}$}
+		{Góc $\widehat{OAB}$ và góc $\widehat{OBA}$}
+		{\True Góc $\widehat{AOB}$ và góc $\widehat{BOA}$}
+	\loigiai{
+		Đỉnh góc là $O$, hai cạnh là $OA,OB$ nên hai cách gọi đúng là $\widehat{AOB}$ và $\widehat{BOA}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Khi hai cạnh của góc là hai tia đối nhau, góc đó gọi là góc gì?
+	\choice
+		{Góc nhọn}
+		{Góc tù}
+		{\True Góc bẹt}
+		{Góc vuông}
+	\loigiai{
+		Theo định nghĩa, góc có hai cạnh là hai tia đối nhau gọi là góc bẹt.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Cho hai tia $Ox,Oy$ như hình vẽ. Hai tia đó tạo thành hình gì? Gọi tên hình đó.
+	\begin{center} %HÌNH 4
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\begin{scope}[shift={(0.0,0)}]
+				\coordinate (O) at (0,0);
+				\coordinate (x) at (0:1.6300000000000001);
+				\draw (O)--(x);
+				\node[anchor=center,inner sep=1pt] at (0:1.79) {$x$};
+				\coordinate (y) at (41:1.6300000000000001);
+				\draw (O)--(y);
+				\node[anchor=center,inner sep=1pt] at (41:1.79) {$y$};
+				\node[below] at (O) {$O$};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Góc là hình gồm hai tia chung gốc. Hai tia $Ox$ và $Oy$ có chung gốc $O$ nên tạo thành góc $\widehat{xOy}$, có đỉnh $O$ và hai cạnh $Ox,Oy$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(N)]
+Cho hình sau. Tia nào nằm giữa hai tia khác không đối nhau?
+	\begin{center} %HÌNH 11
+		\begin{tikzpicture}
+			\tkzDefPoints{0/0/O,4/0/y,3/2/z,2/3/x,2/0/C,1/1.5/A}
+			\tkzInterLL(A,y)(O,z) \tkzGetPoint{B}
+			\tkzDrawSegments[color=blue](O,y O,x O,z)
+			\tkzDrawPoints[color=red,fill=red](A,B,C)
+			\tkzLabelPoints[above,color=red](A,B,C)
+			\tkzLabelPoints[below left,color=red](O)
+		\end{tikzpicture}
+		Hình 1
+	\end{center}
+	\begin{center} %HÌNH 12
+		\begin{tikzpicture}[scale=0.8]
+			\tkzDefPoints{0/0/O,-1.4/2.1/y,3/0/z,-2/-2/x,-1/1.5/N,-1.5/-1.5/M, 2/0/P}
+			\tkzDrawSegments[color=blue](O,y O,x O,z)
+			\tkzDrawPoints[color=red,fill=red](M,N,P,O)
+			\tkzLabelPoints[left,color=red](N)
+			\tkzLabelPoints[below,color=red](O,M,P)
+		\end{tikzpicture}
+		Hình 2
+	\end{center}
+	\begin{center} %HÌNH 13
+		\begin{tikzpicture}[scale=0.8]
+			\tkzDefPoints{0/0/O,4/0/y,1.5/2/z,-2/0/x,3/-2/t}
+			\tkzDefPointBy[homothety = center O ratio 0.7](x)\tkzGetPoint{A}
+			\tkzDefPointBy[homothety = center O ratio 0.7](y)\tkzGetPoint{B}
+			\tkzDefPointBy[homothety = center O ratio 0.7](z)\tkzGetPoint{C}
+			\tkzDefPointBy[homothety = center O ratio 0.7](t)\tkzGetPoint{D}
+			\tkzDrawSegments[color=blue](O,y O,x O,z O,t)
+			\tkzDrawPoints[color=red,fill=red](A,B,C,D,O)
+			\tkzLabelPoints[above,color=red](A,B,C)
+			\tkzLabelPoints[below,color=red](O,D)
+		\end{tikzpicture}
+		Hình 3
+	\end{center}
+	\loigiai{
+		Tia nằm giữa hai tia khác nhau và không đối nhau là tia đi qua một điểm nằm trong góc do hai tia đó tạo thành.\\
+		Hình 1: tia $OB$ nằm giữa hai tia $OA,OC$.\\
+		Hình 2: ba tia $OM,ON,OP$ không có tia nào nằm giữa hai tia còn lại.\\
+		Hình 3: tia $OB$ nằm giữa hai tia $OC,OD$. Hai tia $OA,OB$ đối nhau nên tạo góc bẹt; trong hai nửa mặt phẳng bờ đường thẳng $AB$, tia $OC$ và tia $OD$ lần lượt nằm trong hai nửa mặt phẳng khác nhau.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-3-(N)]
+\begin{listEX}[2]
+		\item Vẽ góc $\widehat{xOy}$, lấy điểm $A$ nằm trong góc $\widehat{xOy}$.
+		\item Vẽ tia $OA$. Viết tên các góc có trong hình.
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 1
+			\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+				\begin{scope}[shift={(0.0,0)}]
+					\coordinate (O) at (0,0);
+					\coordinate (x) at (0:1.63);
+					\draw (O)--(x);
+					\node[anchor=center,inner sep=1pt] at (0:1.79) {$x$};
+					\coordinate (A) at (35:1.10);
+					\draw (O)--(35:1.63);
+					\fill (A) circle (1.2pt);
+					\node[below right] at (A) {$A$};
+					\coordinate (y) at (75:1.63);
+					\draw (O)--(y);
+					\node[anchor=center,inner sep=1pt] at (75:1.79) {$y$};
+					\node[below] at (O) {$O$};
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Vẽ hai tia $Ox$, $Oy$ chung gốc $O$.\\
+			Chọn điểm $A$ ở miền trong góc, không nằm trên hai cạnh.
+			\item Vẽ tia $OA$ đi qua $A$.\\
+			Hai tia phân biệt chung gốc tạo thành một góc; chọn từng cặp trong ba tia $Ox$, $OA$, $Oy$ được các góc $\widehat{xOA}$, $\widehat{AOy}$, $\widehat{xOy}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho ba điểm $A$, $B$, $C$ không thẳng hàng.
+	\begin{listEX}[1]
+		\item Vẽ các đoạn thẳng $AB$, $AC$.
+		\item Vẽ đường thẳng $BC$.
+		\item Vẽ đường thẳng $d$ đi qua điểm $B$ nhưng không cắt đoạn thẳng $AC$.
+	\end{listEX}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Chọn ba điểm $A,B,C$ không thẳng hàng.\\
+			Nối $A$ với $B$ và $A$ với $C$, dừng nét vẽ ở các đầu mút để được hai đoạn thẳng.
+			\begin{center} %HÌNH 3
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					\coordinate (A) at (0,3);
+					\coordinate (B) at (-2,0);
+					\coordinate (C) at (2,0);
+					\tkzLabelPoints[above](A)
+					\tkzDrawPoints(A,B,C)
+					\tkzLabelPoints[below](C)
+					\tkzLabelPoints[below left](B)
+					\tkzDrawSegments(A,B A,C)
+				\end{tikzpicture}
+			\end{center}
+			\item Đặt thước qua $B,C$, vẽ và kéo dài về cả hai phía để được đường thẳng $BC$.
+			\begin{center} %HÌNH 4
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					\coordinate (A) at (-3,0);
+					\coordinate (B) at (-1,0);
+					\coordinate (C) at (1,0);
+					\coordinate (D) at (3,0);
+					%\tkzLabelPoints[above](A)
+					\tkzDrawPoints(B,C)
+					\tkzLabelPoints[below right](C)
+					\tkzLabelPoints[below left](B)
+					\tkzDrawSegments(A,D)
+				\end{tikzpicture}
+			\end{center}
+			\item Chọn đường thẳng $d$ qua $B$ sao cho $A,C$ nằm cùng phía đối với $d$ như hình.\\
+			Vì hai đầu mút cùng phía nên đoạn $AC$ không cắt $d$.
+			\begin{center} %HÌNH 5
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					\coordinate (A) at (0,3);
+					\coordinate (B) at (-2,0);
+					\coordinate (C) at (2,0);
+					\coordinate (k) at (-3,0);
+					\coordinate (h) at (3,0);
+					\coordinate (d) at (-2,5);
+					\coordinate (E) at (-2,-1);
+					\tkzLabelPoints[above](A,d)
+					\tkzDrawPoints(A,B,C)
+					\tkzLabelPoints[below](C)
+					\tkzLabelPoints[below left](B)
+					\tkzDrawSegments(A,C A,B k,h d,E)
+				\end{tikzpicture}
+			\end{center}
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+Cho ba điểm $A$, $B$, $C$ thẳng hàng theo thứ tự đó. Gọi $O$ là điểm nằm ngoài đường thẳng $AB$. Vẽ các tia $OA$, $OB$, $OC$.
+	\begin{listEX}[1]
+		\item Có bao nhiêu góc ở đỉnh $O$?
+		\item Điểm $B$ nằm trong góc nào? Tại sao?
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 4
+			\begin{tikzpicture}[scale=1]
+				\tkzDefPoints{-0.3/2/O,-1.5/0/A, 0/0/B, 1.5/0/C,-3/0/x,3/0/y}
+				\tkzDefPointBy[homothety = center O ratio 1.4](A)\tkzGetPoint{a}
+				\tkzDefPointBy[homothety = center O ratio 1.4](B)\tkzGetPoint{b}
+				\tkzDefPointBy[homothety = center O ratio 1.4](C)\tkzGetPoint{c}
+				\tkzDrawSegments[color=blue](y,x O,a O,b O,c)
+				\tkzDrawPoints[color=red](O,A,B,C)
+				\tkzLabelPoints[below,color=red](A)
+				\tkzLabelPoints[below left,color=red](B,C)
+				\tkzLabelPoints[above,color=red](O)
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Vì $O$ không thuộc đường thẳng $AB$ và $A,B,C$ phân biệt nên ba tia $OA,OB,OC$ phân biệt.\\
+			Mỗi cặp tia tạo một góc.\\
+			Có ba góc đỉnh $O$: $\widehat{AOB}$, $\widehat{AOC}$, $\widehat{BOC}$.
+			\item Ba điểm $A,B,C$ thẳng hàng theo thứ tự đó nên $B$ nằm giữa $A,C$.\\
+			Đoạn $AC$ có hai đầu mút nằm trên hai cạnh của góc $AOC$, điểm $B$ nằm giữa hai đầu mút và $O$ không nằm trên đường thẳng $AC$.\\
+			Vì vậy tia $OB$ đi qua phần trong của góc $AOC$, tức là $B$ nằm trong góc $\widehat{AOC}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Quan sát hình. Viết tên các góc có trong hình.
+	\begin{center} %HÌNH 5
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (A) at (2.333,-1.930);
+			\coordinate (m) at (0.233,-1.930);
+			\coordinate (n) at (1.061,-0.255);
+			\coordinate (B) at (4.073,-1.930);
+			\coordinate (x) at (3.139,-0.636);
+			\coordinate (y) at (6.173,-1.930);
+			\coordinate (C) at (8.103,-0.700);
+			\coordinate (D) at (6.639,-0.700);
+			\coordinate (E) at (8.103,-1.612);
+			\coordinate (D_2) at (6.003,-0.700);
+			\coordinate (E_2) at (8.103,-2.185);
+			\coordinate (A_2) at (10.309,-1.952);
+			\coordinate (B_2) at (9.291,-0.764);
+			\coordinate (C_2) at (11.667,-0.573);
+			\coordinate (D_3) at (12.367,-1.952);
+			% Các đường
+			\draw (m)--(A)--(n);
+			\draw (x)--(B)--(y);
+			\draw (D_2)--(D)--(C)--(E)--(E_2);
+			\draw (B_2)--(A_2)--(C_2);
+			\draw (A_2)--(D_3);
+			\fill (D) circle (1.3pt);
+			\fill (E) circle (1.3pt);
+			\node[below] at (A) {$A$};
+			\node[below] at (m) {$m$};
+			\node[above] at (n) {$n$};
+			\node[below] at (B) {$B$};
+			\node[above left] at (x) {$x$};
+			\node[below] at (y) {$y$};
+			\node[right] at (C) {$C$};
+			\node[above] at (D) {$D$};
+			\node[right] at (E) {$E$};
+			\node[below] at (A_2) {$A$};
+			\node[left] at (B_2) {$B$};
+			\node[above] at (C_2) {$C$};
+			\node[below] at (D_3) {$D$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Mỗi cặp tia chung gốc tạo thành một góc. Khi gọi tên góc bằng ba chữ cái, tên đỉnh đứng ở giữa.\\
+		Hình thứ nhất: $\widehat{mAn}$.\\
+		Hình thứ hai: $\widehat{xBy}$.\\
+		Hình thứ ba: $\widehat{DCE}$.\\
+		Hình thứ tư: $\widehat{BAC}$, $\widehat{CAD}$, $\widehat{BAD}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(N)]
+Cho hình sau. Tia nào nằm giữa hai tia khác không đối nhau?
+	\begin{center} %HÌNH 5
+		\begin{tikzpicture}
+			\tkzDefPoints{0/0/O,4/0/y,3/2/z,2/3/x,2/0/C,1/1.5/A}
+			\tkzInterLL(A,y)(O,z) \tkzGetPoint{B}
+			\tkzDrawSegments[color=blue](O,y O,x O,z)
+			\tkzDrawPoints[color=red,fill=red](A,B,C)
+			\tkzLabelPoints[color=red,above](A,B,C)
+			\tkzLabelPoints[color=red,below left](O)
+		\end{tikzpicture}
+		Hình 1
+	\end{center}
+	\begin{center} %HÌNH 6
+		\begin{tikzpicture}[scale=0.8]
+			\tkzDefPoints{0/0/O,-1.4/2.1/y,3/0/z,-2/-2/x,-1/1.5/N,-1.5/-1.5/M, 2/0/P}
+			\tkzDrawSegments[color=blue](O,y O,x O,z)
+			\tkzDrawPoints[color=red,fill=red](M,N,P,O)
+			\tkzLabelPoints[color=red,left](N)
+			\tkzLabelPoints[color=red,below](O,M,P)
+		\end{tikzpicture}
+		Hình 2
+	\end{center}
+	\begin{center} %HÌNH 7
+		\begin{tikzpicture}[scale=0.8]
+			\tkzDefPoints{0/0/O,4/0/y,1.5/2/z,-2/0/x,3/-2/t}
+			\tkzDefPointBy[homothety = center O ratio 0.7](x)\tkzGetPoint{A}
+			\tkzDefPointBy[homothety = center O ratio 0.7](y)\tkzGetPoint{B}
+			\tkzDefPointBy[homothety = center O ratio 0.7](z)\tkzGetPoint{C}
+			\tkzDefPointBy[homothety = center O ratio 0.7](t)\tkzGetPoint{D}
+			\tkzDrawSegments[color=blue](O,y O,x O,z O,t)
+			\tkzDrawPoints[color=red,fill=red](A,B,C,D,O)
+			\tkzLabelPoints[color=red,above](A,B,C)
+			\tkzLabelPoints[color=red,below](O,D)
+		\end{tikzpicture}
+		Hình 3
+	\end{center}
+	\loigiai{
+		Tia nằm giữa hai tia khác nhau và không đối nhau là tia đi qua một điểm nằm trong góc do hai tia đó tạo thành.\\
+		Hình 1: tia $OB$ nằm giữa hai tia $OA,OC$.\\
+		Hình 2: ba tia $OM,ON,OP$ không có tia nào nằm giữa hai tia còn lại.\\
+		Hình 3: tia $OB$ nằm giữa hai tia $OC,OD$. Hai tia $OA,OB$ đối nhau nên tạo góc bẹt; trong hai nửa mặt phẳng bờ đường thẳng $AB$, tia $OC$ và tia $OD$ lần lượt nằm trong hai nửa mặt phẳng khác nhau.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-3-(N)]
+\begin{listEX}[2]
+		\item Vẽ hai tia $Oa,Ob$ phân biệt và không phải là hai tia đối nhau.
+		\item Vẽ tia $Oc$ là tia đối của tia $Oa$. Viết tên các góc có trong hình.
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 2
+			\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+				\begin{scope}[shift={(0.0,0)}]
+					\coordinate (O) at (0,0);
+					\coordinate (a) at (0:1.63);
+					\draw (O)--(a);
+					\node[anchor=center,inner sep=1pt] at (0:1.79) {$a$};
+					\coordinate (b) at (65:1.63);
+					\draw (O)--(b);
+					\node[anchor=center,inner sep=1pt] at (65:1.79) {$b$};
+					\coordinate (c) at (180:1.63);
+					\draw (O)--(c);
+					\node[anchor=center,inner sep=1pt] at (180:1.79) {$c$};
+					\node[below] at (O) {$O$};
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Vẽ hai tia $Oa$, $Ob$ chung gốc $O$, phân biệt và không đối nhau.
+			\item Vẽ tia $Oc$ trên đường thẳng chứa tia $Oa$, về phía đối diện với tia $Oa$ qua $O$.\\
+			Hai tia $Oa$, $Oc$ đối nhau nên tạo thành góc bẹt $\widehat{aOc}$.\\
+			Hai cặp tia còn lại cho các góc $\widehat{aOb}$, $\widehat{bOc}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Vẽ hình theo cách diễn đạt sau:
+	\begin{listEX}
+		\item Đoạn thẳng $AB$ không cắt đoạn thẳng $CD$ nhưng đường thẳng $AB$ cắt đoạn thẳng $CD$.
+		\item Đường thẳng $AB$ cắt đoạn thẳng $CD$ đồng thời đường thẳng $CD$ cắt đoạn thẳng $AB$.
+	\end{listEX}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Vẽ đoạn $AB$ ở ngoài đoạn $CD$ như hình.\\
+			Kéo dài đường thẳng qua $A,B$ về phía $B$ để đường thẳng ấy cắt đoạn $CD$, còn đoạn $AB$ không có điểm chung với $CD$.
+			\begin{center} %HÌNH 9
+				\begin{tikzpicture}
+					\tkzDefPoints{0/0/C,4/0/D,0.5/2/A}
+					\coordinate (B) at ($(A) + (1,-1.5)$) ;
+					\coordinate (x_end) at ($(A) + (2,-3)$) ;
+					\coordinate (y_start) at ($(A) + (-0.5,0.75)$) ;
+					\tkzDrawSegments[color=blue](C,D)
+					\tkzDrawLine[add=0.5 and 0.5,color=blue](A,B)
+					\tkzDrawSegments[color=blue](A,B)
+					\tkzDrawPoints[fill=red](A, C, D, B)
+					\tkzLabelPoints[below,color=red](C,D)
+					\tkzLabelPoints[right,color=red](A,B)
+				\end{tikzpicture}
+			\end{center}
+			\item Vẽ hai đường thẳng cắt nhau tại $O$.\\
+			Chọn $A,B$ trên đường thứ nhất sao cho $O$ nằm giữa $A,B$; chọn $C,D$ trên đường thứ hai sao cho $O$ nằm giữa $C,D$.\\
+			Khi đó cả hai đoạn thẳng đều chứa $O$, nên mỗi đường thẳng cắt đoạn thẳng còn lại tại $O$.
+			\begin{center} %HÌNH 10
+				\begin{tikzpicture}
+					\tkzDefPoints{-1/0/x_start,0/0/A,4/0/B,5/0/y_end,.5/2/z_start}
+					\coordinate (C) at ($(z_start) + (1,-1.5)$) ;
+					\coordinate (D) at ($(z_start) + (2,-3)$) ;
+					\coordinate (t_end) at ($(z_start) + (3,-4.5)$) ;
+					\tkzInterLL(x_start,y_end)(t_end,z_start)\tkzGetPoint{O}
+					\tkzDrawLine[add=0.5 and 0.5,color=blue](A,B)
+					\tkzDrawLine[add=0.5 and 0.5,color=blue](C,D)
+					\tkzDrawPoints[fill=red](A,B,C,D,O)
+					\tkzLabelPoints[below,color=red](A,B)
+					\tkzLabelPoints[right,color=red](C,D)
+					\tkzLabelPoints[above,color=red](O)
+				\end{tikzpicture}
+			\end{center}
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+Viết tên các góc có đỉnh $A$, đỉnh $M$ trong hình vẽ sau:
+	\begin{center} %HÌNH 14
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (A) at (1.505,-0.525);
+			\coordinate (B) at (0.350,-3.605);
+			\coordinate (H) at (1.505,-3.605);
+			\coordinate (M) at (3.115,-3.605);
+			\coordinate (C) at (4.970,-3.605);
+			% Các đường
+			\draw (A)--(B)--(H)--(M)--(C)--(A);
+			\draw (A)--(H);
+			\draw (A)--(M);
+			\node[above] at (A) {$A$};
+			\node[below left] at (B) {$B$};
+			\node[below] at (H) {$H$};
+			\node[below] at (M) {$M$};
+			\node[below right] at (C) {$C$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Tại đỉnh $A$ có bốn tia $AB,AH,AM,AC$; tại đỉnh $M$ có ba tia $MB,MA,MC$. Mỗi cặp tia khác nhau chung gốc tạo thành một góc.\\
+		Các góc có đỉnh $A$ là $\widehat{BAH}$, $\widehat{BAM}$, $\widehat{BAC}$, $\widehat{HAM}$, $\widehat{HAC}$, $\widehat{MAC}$.\\
+		Các góc có đỉnh $M$ là $\widehat{BMA}$, $\widehat{AMC}$, $\widehat{BMC}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Viết tên (cách viết kí hiệu) của góc, chỉ ra đỉnh, cạnh của góc trong mỗi hình vẽ sau:
+	\begin{center} %HÌNH 11
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (M) at (1.995,-2.975);
+			\coordinate (x) at (3.745,-0.455);
+			\coordinate (y) at (0.525,-1.190);
+			\coordinate (D) at (5.740,-0.525);
+			\coordinate (E) at (4.970,-3.255);
+			\coordinate (F) at (8.995,-3.255);
+			% Các đường
+			\draw (x)--(M)--(y);
+			\draw (D)--(E)--(F)--(D);
+			\draw (D) ++(-.08,-.30) arc[start angle=255,end angle=320,radius=.31];
+			\draw (E) ++(.35,0) arc[start angle=0,end angle=73,radius=.35];
+			\draw (F) ++(-.32,0) arc[start angle=180,end angle=140,radius=.32];
+			\node[below] at (M) {$M$};
+			\node[right] at (x) {$x$};
+			\node[left] at (y) {$y$};
+			\node[above] at (D) {$D$};
+			\node[below left] at (E) {$E$};
+			\node[below right] at (F) {$F$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Góc gồm hai tia chung gốc; gốc chung là đỉnh và hai tia là hai cạnh.\\
+		Hình a): góc $\widehat{xMy}$ có đỉnh $M$, hai cạnh $Mx,My$.\\
+		Hình b): góc $\widehat{EDF}$ có đỉnh $D$, hai cạnh $DE,DF$; góc $\widehat{DEF}$ có đỉnh $E$, hai cạnh $ED,EF$; góc $\widehat{DFE}$ có đỉnh $F$, hai cạnh $FD,FE$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(N)]
+Quan sát hình.
+	\begin{listEX}[2]
+		\item Chỉ ra các điểm nằm trong góc $\widehat{AOB}$.
+		\item Chỉ ra các điểm không nằm trong góc $\widehat{AOB}$.
+	\end{listEX}
+	\begin{center} %HÌNH 9
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (O) at (4.025,-3.675);
+			\coordinate (B) at (0.245,-3.675);
+			\coordinate (A) at (2.765,-0.350);
+			\coordinate (M) at ($(O)!0.55!(A)$);
+			\coordinate (N) at (1.225,-3.360);
+			\coordinate (K) at (4.795,-2.835);
+			% Các đường
+			\draw (A)--(M)--(O)--(B);
+			\fill (M) circle (1.3pt);
+			\fill (N) circle (1.3pt);
+			\fill (K) circle (1.3pt);
+			\node[below right] at (O) {$O$};
+			\node[above] at (A) {$A$};
+			\node[below] at (B) {$B$};
+			\node[right] at (M) {$M$};
+			\node[above] at (N) {$N$};
+			\node[above] at (K) {$K$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Miền trong của góc $\widehat{AOB}$ không gồm đỉnh và hai cạnh của góc. Quan sát hình, điểm $N$ nằm trong góc $\widehat{AOB}$.
+			\item $A,B,M$ nằm trên hai cạnh, $O$ là đỉnh, $K$ nằm ngoài góc nên các điểm này không phải là điểm trong góc.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-3-(H)]
+\begin{listEX}[2]
+		\item Cho tam giác $ABC$ như hình.
+		\item Viết tên các góc có trong hình.
+		\item Lấy điểm $M$ nằm giữa $A$ và $C$ trên cạnh $AC$. Vẽ tia $BM$ và chỉ ra các góc có đỉnh $B$.
+	\end{listEX}
+	\begin{center} %HÌNH 3
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (A) at (1.400,-0.525);
+			\coordinate (B) at (0.490,-3.395);
+			\coordinate (C) at (4.550,-3.395);
+			% Các đường
+			\draw (A)--(B)--(C)--(A);
+			\node[above] at (A) {$A$};
+			\node[below left] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{center} %HÌNH 4
+			\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+				\coordinate (A) at (1.575,0.000);
+				\coordinate (B) at (0.000,-3.150);
+				\coordinate (C) at (5.250,-3.150);
+				\coordinate (M) at ($(A)!0.5!(C)$);
+				% Các đường
+				\draw (A)--(B)--(C)--(M)--(A);
+				\draw (B)--($(B)!1.18!(M)$);
+				\fill (M) circle (1.3pt);
+				\node[above] at (A) {$A$};
+				\node[below] at (B) {$B$};
+				\node[below] at (C) {$C$};
+				\node[right] at (M) {$M$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Tam giác có ba đỉnh $A$, $B$, $C$ như hình.
+			\item Tại mỗi đỉnh của tam giác, hai cạnh xuất phát từ đỉnh đó tạo thành một góc.\\
+			Các góc là $\widehat{BAC}$, $\widehat{ABC}$, $\widehat{ACB}$.
+			\item Chọn $M$ nằm giữa $A$ và $C$, vẽ tia $BM$ xuất phát từ $B$ đi qua $M$.\\
+			Tại $B$ có ba tia phân biệt $BA$, $BM$, $BC$.\\
+			Các góc có đỉnh $B$ là $\widehat{ABM}$, $\widehat{MBC}$, $\widehat{ABC}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Vẽ hình theo cách diễn đạt sau:
+	\begin{listEX}[1]
+		\item Đoạn thẳng $AB$ không cắt đoạn thẳng $CD$ nhưng đường thẳng $AB$ cắt đoạn thẳng $CD$.
+		\item Đường thẳng $AB$ cắt đoạn thẳng $CD$ đồng thời đường thẳng $CD$ cắt đoạn thẳng $AB$.
+	\end{listEX}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Vẽ đoạn $AB$ ở ngoài đoạn $CD$ như hình.\\
+			Kéo dài đường thẳng qua $A,B$ về phía $B$ để đường thẳng ấy cắt đoạn $CD$, còn đoạn $AB$ không có điểm chung với $CD$.
+			\begin{center} %HÌNH 21
+				\begin{tikzpicture}
+					\tkzDefPoints{0/0/C,4/0/D,0.5/2/A}
+					\coordinate (B) at ($(A) + (1,-1.5)$) ;
+					\coordinate (x) at ($(A) + (2,-3)$) ;
+					\coordinate (y) at ($(A) + (-0.5,0.75)$) ;
+					\tkzDrawSegments[color=blue](C,D y,x)
+					\tkzDrawPoints[color=red, fill=red](A, C, D, B)
+					\tkzLabelPoints[below, color=red](C,D)
+					\tkzLabelPoints[right, color=red](A,B)
+				\end{tikzpicture}
+			\end{center}
+			\item Vẽ hai đường thẳng cắt nhau tại $O$.\\
+			Chọn $A,B$ trên đường thứ nhất sao cho $O$ nằm giữa $A,B$; chọn $C,D$ trên đường thứ hai sao cho $O$ nằm giữa $C,D$.\\
+			Khi đó cả hai đoạn thẳng đều chứa $O$, nên mỗi đường thẳng cắt đoạn thẳng còn lại tại $O$.
+			\begin{center} %HÌNH 22
+				\begin{tikzpicture}
+					\tkzDefPoints{-1/0/x,0/0/A,4/0/B,5/0/y,.5/2/z}
+					\coordinate (C) at ($(z) + (1,-1.5)$) ;
+					\coordinate (D) at ($(z) + (2,-3)$) ;
+					\coordinate (t) at ($(z) + (3,-4.5)$) ;
+					\tkzInterLL(x,y)(t,z)\tkzGetPoint{O}
+					\tkzDrawSegments[color=blue](x,y z,t)
+					\tkzDrawPoints[color=red, fill=red](A,B,C,D,O)
+					\tkzLabelPoints[below, color=red](A,B)
+					\tkzLabelPoints[right, color=red](C,D)
+				\end{tikzpicture}
+			\end{center}
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+Cho bốn tia phân biệt chung gốc $Ox$, $Oy$, $Oz$, $Ot$. Hãy viết kí hiệu các góc tạo thành. Hỏi có tất cả bao nhiêu góc?
+	\loigiai{
+		Mỗi cặp hai tia phân biệt chung gốc tạo một góc.\\
+		Ghép $Ox$ với ba tia còn lại được ba góc; ghép $Oy$ với $Oz,Ot$ được hai góc; ghép $Oz$ với $Ot$ được một góc.\\
+		Các góc là $\widehat{xOy}$, $\widehat{xOz}$, $\widehat{xOt}$, $\widehat{yOz}$, $\widehat{yOt}$, $\widehat{zOt}$.\\
+		Số góc là
+		\begin{center}
+			$3+2+1=6\text{ (góc)}.$
+		\end{center}
+		\begin{center} %HÌNH 5
+			\begin{tikzpicture}[scale=1]
+				\tkzDefPoints{0/0/O,3/-0.5/x, 1.3/2/y, 2.5/1/z, 0.5/2.3/t}
+				\tkzDrawSegments[color=blue](O,x O,y O,z O,t)
+				\draw[color=red, fill=red] (O) circle (1.5pt);
+				\tkzLabelPoints[below, text=red](O,x,z)
+				\tkzLabelPoints[right, text=red](y,t)
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Quan sát hình.
+	\begin{listEX}[2]
+		\item Viết tên góc có đỉnh $B$ và đỉnh $C$.
+		\item Góc $\widehat{A}_1$, $\widehat{A}_2$ còn có tên khác là gì?
+	\end{listEX}
+	\begin{center} %HÌNH 10
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (A) at (2.205,-0.630);
+			\coordinate (B) at (0.665,-3.430);
+			\coordinate (M) at (2.975,-3.430);
+			\coordinate (C) at (5.390,-3.430);
+			% Các đường
+			\draw (A)--(B)--(M)--(C)--(A);
+			\draw (A)--(M);
+			\node at ($(A)+(-.10,-.55)$) {$2$};
+			\node at ($(A)+(.28,-.49)$) {$1$};
+			\node[above] at (A) {$A$};
+			\node[below left] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+			\node[below] at (M) {$M$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Tại mỗi đỉnh, ghép từng cặp tia chung gốc để gọi tên góc; tên đỉnh đứng giữa.\\
+			Góc có đỉnh $B$ là $\widehat{ABM}$, góc có đỉnh $C$ là $\widehat{ACM}$.
+			\item Góc $\widehat{A}_1$ còn gọi là $\widehat{MAC}$, góc $\widehat{A}_2$ còn gọi là $\widehat{BAM}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(N)]
+Quan sát hình.
+	\begin{listEX}[2]
+		\item Chỉ ra các điểm nằm trong góc $\widehat{mOn}$.
+		\item Chỉ ra các điểm nằm bên ngoài góc $\widehat{mOn}$.
+	\end{listEX}
+	\begin{center} %HÌNH 10
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (O) at (1.680,-3.640);
+			\coordinate (n) at (1.680,-0.420);
+			\coordinate (m) at (5.670,-3.640);
+			\coordinate (A) at (1.680,-1.715);
+			\coordinate (B) at (4.270,-2.590);
+			\coordinate (C) at (3.570,-3.640);
+			\coordinate (D) at (0.455,-3.640);
+			% Các đường
+			\draw (n)--(A)--(O)--(C)--(m);
+			\fill (A) circle (1.3pt);
+			\fill (B) circle (1.3pt);
+			\fill (C) circle (1.3pt);
+			\fill (D) circle (1.3pt);
+			\node[below left] at (O) {$O$};
+			\node[above] at (n) {$n$};
+			\node[below] at (m) {$m$};
+			\node[left] at (A) {$A$};
+			\node[above] at (B) {$B$};
+			\node[below] at (C) {$C$};
+			\node[below] at (D) {$D$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Điểm $B$ ở miền giữa hai cạnh $Om,On$ và không nằm trên cạnh nào, nên nằm trong góc $\widehat{mOn}$.
+			\item Điểm $D$ nằm bên ngoài góc $\widehat{mOn}$. Hai điểm $A,C$ nằm trên hai cạnh nên không phải là điểm trong, nhưng cũng không phải là điểm nằm bên ngoài góc.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho đường thẳng $xy$. Lấy hai cặp điểm $M,  N$ và $P, Q$ không thuộc $xy$, nằm ở hai phía của $xy$. Nối $MN$, $NP$, $PQ$, $QM$. Hỏi đường thẳng $xy$ cắt những đoạn thẳng nào và không cắt đoạn nào? Vì sao?
+	\loigiai{
+		Đường thẳng $xy$ chia mặt phẳng thành hai nửa mặt phẳng đối nhau.\\
+		Hai điểm ngoài đường thẳng nằm cùng phía thì đoạn nối chúng không cắt đường thẳng; nằm khác phía thì đoạn nối chúng cắt đường thẳng.
+		\begin{center} %HÌNH 11
+			\begin{tikzpicture}
+				\tkzDefPoints{0/1/M,2/2/N,4/-1.3/P,0.5/-1/Q,-1.5/0/x,5/0/y}
+				\tkzInterLL(P,N)(x,y) \tkzGetPoint{K}
+				\tkzDrawSegments[color=blue](x,y N,M M,Q Q,P P,N)
+				\tkzDrawPoints[color=red,fill=red](M,N,P,Q)
+				\tkzLabelPoints[above,color=red](M,N)
+				\tkzLabelPoints[below,color=red](P,Q)
+				\tkzLabelPoints[below,color=red](x,y)
+			\end{tikzpicture}
+		\end{center}
+		Vì $M,N$ cùng phía và $P,Q$ cùng phía nên $xy$ không cắt $MN$, $PQ$.\\
+		Vì $M,Q$ khác phía và $N,P$ khác phía nên $xy$ cắt $MQ$, $NP$.\\
+		Nhận xét: Nếu nối $MP$, $NQ$ thì $xy$ cũng cắt cả hai đoạn này vì mỗi đoạn có hai đầu mút khác phía.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+Cho ba điểm $A$, $B$, $C$ thẳng hàng theo thứ tự đó. Gọi $O$ là điểm nằm ngoài đường thẳng $AB$. Vẽ các tia $OA$, $OB$, $OC$.
+	\begin{listEX}
+		\item Có bao nhiêu góc ở đỉnh $O$?
+		\item Điểm $B$ nằm trong góc nào? Tại sao?
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 6
+			\begin{tikzpicture}[scale=1]
+				\tkzDefPoints{-0.3/2/O,-1.5/0/A, 0/0/B, 1.5/0/C,-3/0/x,3/0/y}
+				\tkzDefPointBy[homothety = center O ratio 1.4](A)\tkzGetPoint{a}
+				\tkzDefPointBy[homothety = center O ratio 1.4](B)\tkzGetPoint{b}
+				\tkzDefPointBy[homothety = center O ratio 1.4](C)\tkzGetPoint{c}
+				\tkzDrawSegments[color=blue](y,x O,a O,b O,c)
+				\tkzDrawPoints[color=red](O,A,B,C)
+				\tkzLabelPoints[below,color=red](A)
+				\tkzLabelPoints[below left,color=red](B,C)
+				\tkzLabelPoints[above,color=red](O)
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Vì $O$ không thuộc đường thẳng $AB$ và $A,B,C$ phân biệt nên ba tia $OA,OB,OC$ phân biệt.\\
+			Mỗi cặp tia tạo một góc.\\
+			Có ba góc đỉnh $O$: $\widehat{AOB}$, $\widehat{AOC}$, $\widehat{BOC}$.
+			\item Ba điểm $A,B,C$ thẳng hàng theo thứ tự đó nên $B$ nằm giữa $A,C$.\\
+			Đoạn $AC$ có hai đầu mút nằm trên hai cạnh của góc $AOC$, điểm $B$ nằm giữa hai đầu mút và $O$ không nằm trên đường thẳng $AC$.\\
+			Vì vậy tia $OB$ đi qua phần trong của góc $AOC$, tức là $B$ nằm trong góc $\widehat{AOC}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Cho đường thẳng $xy$. Vẽ hai điểm $A,B$ nằm trên đường thẳng $xy$. Gọi tên các góc bẹt tạo thành.
+	\loigiai{
+		\begin{center} %HÌNH 7
+			\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+				% Các điểm
+				\coordinate (x) at (0,0);
+				\coordinate (A) at (1.5,0);
+				\coordinate (B) at (3.5,0);
+				\coordinate (y) at (5,0);
+				\draw (x)--(y);
+				\node[above] at (x) {$x$};
+				\fill (A) circle (1.3pt);
+				\node[above] at (A) {$A$};
+				\fill (B) circle (1.3pt);
+				\node[above] at (B) {$B$};
+				\node[above] at (y) {$y$};
+			\end{tikzpicture}
+		\end{center}
+		Hai tia $Ax,Ay$ đối nhau nên $\widehat{xAy}$ là góc bẹt. Hai tia $Bx,By$ đối nhau nên $\widehat{xBy}$ là góc bẹt.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(N)]
+Quan sát hình vẽ. Điểm nào nằm trong góc $\widehat{xOy}$, điểm nào nằm ngoài góc đó?
+	\begin{center} %HÌNH 8
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (x) at (0.315,-3.430);
+			\coordinate (O) at (4.550,-3.430);
+			\coordinate (y) at (2.310,-0.315);
+			\coordinate (A) at (2.170,-2.065);
+			\coordinate (B) at (4.690,-1.575);
+			% Các đường
+			\draw (x)--(O)--(y);
+			\fill (A) circle (1.3pt);
+			\fill (B) circle (1.3pt);
+			\node[below] at (x) {$x$};
+			\node[below right] at (O) {$O$};
+			\node[above] at (y) {$y$};
+			\node[above left] at (A) {$A$};
+			\node[above] at (B) {$B$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Điểm nằm trong góc không thuộc hai cạnh và ở miền trong giới hạn bởi hai cạnh của góc.\\
+		Điểm $A$ nằm trong góc $\widehat{xOy}$.\\
+		Điểm $B$ nằm ngoài góc $\widehat{xOy}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho bốn điểm $M$, $N$, $P$, $Q$ không nằm trên đường thẳng $a$, trong đó $M$ và $N$ thuộc cùng nửa mặt phẳng bờ $a$, còn $P$ và $Q$ thuộc nửa mặt phẳng kia. Qua hai điểm vẽ một đoạn thẳng. Hỏi có bao nhiêu đoạn thẳng cắt đường thẳng $a$, hãy kể tên?
+	\loigiai{
+		Một đoạn thẳng có hai đầu mút ngoài đường thẳng $a$ cắt $a$ khi hai đầu mút thuộc hai nửa mặt phẳng đối nhau bờ $a$.
+		\begin{center} %HÌNH 12
+			\begin{tikzpicture}
+				\tkzDefPoints{0/1/M,2/1.5/N,3/-2/P, 0/-1/Q,-1/-0.5/b,4/-0.5/a}
+				\tkzDrawSegments[color=blue](a,b N,M M,P P,Q Q,M Q,N N,P)
+				\tkzInterLL(M,P)(a,b)\tkzGetPoint{R}
+				\tkzInterLL(M,Q)(a,b)\tkzGetPoint{S}
+				\tkzInterLL(N,P)(a,b)\tkzGetPoint{T}
+				\tkzInterLL(N,Q)(a,b)\tkzGetPoint{U}
+				\tkzDrawPoints[color=red](M,N,P,Q,R,S,T,U)
+				\tkzLabelPoints[color=red,above](M,a)
+				\tkzLabelPoints[color=red,left](Q)
+				\tkzLabelPoints[color=red,right](P,N)
+			\end{tikzpicture}
+		\end{center}
+		Vì $M,N$ cùng phía còn $P,Q$ ở phía kia nên $MP$, $MQ$, $NP$, $NQ$ đều cắt $a$.\\
+		Hai đoạn $MN$, $PQ$ không cắt $a$ vì mỗi đoạn có hai đầu mút cùng phía.\\
+		Vậy có $4$ đoạn cắt đường thẳng $a$, đó là $MP$, $MQ$, $NP$, $NQ$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+Quan sát hình. Viết tên các góc có trong hình.
+	\begin{center} %HÌNH 13
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (O) at (1.395,-1.860);
+			\coordinate (x) at (0.288,-1.860);
+			\coordinate (y) at (2.524,-1.860);
+			\coordinate (t) at (1.395,-0.399);
+			\coordinate (I) at (4.385,-1.240);
+			\coordinate (a) at (3.366,-2.126);
+			\coordinate (b) at ($(I)!-0.9!(a)$);
+			\coordinate (c) at (3.565,-0.465);
+			\coordinate (d) at ($(I)!-1.13!(c)$);
+			\coordinate (K) at (7.728,-1.949);
+			\coordinate (A) at (6.488,-1.949);
+			\coordinate (C) at (8.836,-1.949);
+			\coordinate (B) at (6.776,-0.576);
+			\coordinate (H) at (10.983,-0.465);
+			\coordinate (M) at (9.810,-0.465);
+			\coordinate (N) at (12.312,-0.465);
+			\coordinate (P) at (10.098,-1.971);
+			\coordinate (Q) at (12.113,-1.971);
+			% Các đường
+			\draw (x)--(O)--(y);
+			\draw (O)--(t);
+			\draw (a)--(I)--(b);
+			\draw (c)--(I)--(d);
+			\draw (A)--(K)--(C);
+			\draw (K)--(B);
+			\draw (M)--(H)--(N);
+			\draw (H)--(P);
+			\draw (H)--(Q);
+			\node[below] at (O) {$O$};
+			\node[below] at (x) {$x$};
+			\node[below] at (y) {$y$};
+			\node[above] at (t) {$t$};
+			\node[below] at (I) {$I$};
+			\node[left] at (a) {$a$};
+			\node[above] at (b) {$b$};
+			\node[above] at (c) {$c$};
+			\node[right] at (d) {$d$};
+			\node[below] at (K) {$K$};
+			\node[below] at (A) {$A$};
+			\node[below] at (C) {$C$};
+			\node[above] at (B) {$B$};
+			\node[above] at (H) {$H$};
+			\node[above] at (M) {$M$};
+			\node[above] at (N) {$N$};
+			\node[below] at (P) {$P$};
+			\node[below] at (Q) {$Q$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Mỗi cặp tia khác nhau chung gốc tạo thành một góc. Với ba tia, có ba cặp; với bốn tia, ghép lần lượt từng tia với các tia còn lại và không đếm lại cặp đã có, ta được $3+2+1=6$ cặp.\\
+		Hình thứ nhất: $\widehat{xOt}$, $\widehat{tOy}$, $\widehat{xOy}$.\\
+		Hình thứ hai: $\widehat{aIb}$, $\widehat{aIc}$, $\widehat{aId}$, $\widehat{bIc}$, $\widehat{bId}$, $\widehat{cId}$.\\
+		Hình thứ ba: $\widehat{AKB}$, $\widehat{BKC}$, $\widehat{AKC}$.\\
+		Hình thứ tư: $\widehat{MHP}$, $\widehat{MHQ}$, $\widehat{MHN}$, $\widehat{PHQ}$, $\widehat{PHN}$, $\widehat{QHN}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Viết tên các góc trên hình vẽ bên bằng kí hiệu:
+	\begin{center} %HÌNH 6
+		\begin{tikzpicture}[line join = round, line cap = round,>=stealth,scale=1]
+			\def \a{4};
+			\path (0:0)coordinate(O)
+			(0:\a)coordinate(r)
+			(30:\a)coordinate(q)
+			(100:.75*\a)coordinate(p);
+			\draw[thick, color=blue] (p)--(O)--(r) (O)--(q);
+			\foreach \p/\q in {O/180,p/0,q/150,r/130} \draw[fill=red, color=red] (\p) circle (1.5pt) node[shift={(\q:.25)},scale=1]{$\p$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Mỗi góc có hai cạnh là hai tia chung gốc. Khi dùng tên góc bằng ba chữ cái, chữ ở giữa phải là tên đỉnh của góc. \\
+		Các góc trên hình vẽ là: $\widehat{pOq},\;\widehat{qOr},\;\widehat{pOr}$ hoặc $\widehat{rOq},\;\widehat{qOp},\;\widehat{rOp}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(H)]
+Quan sát hình.
+	\begin{listEX}[2]
+		\item Chỉ ra các điểm nằm trong góc $\widehat{MAN}$.
+		\item Điểm $M,N$ có nằm trong góc $\widehat{MON}$ không?
+	\end{listEX}
+	\begin{center} %HÌNH 15
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (A) at (0.665,-4.060);
+			\coordinate (M) at (1.260,-1.960);
+			\coordinate (N) at (3.395,-4.060);
+			\coordinate (O) at ($(M)!0.5!(N)$);
+			\coordinate (y) at (4.795,-4.060);
+			\coordinate (x) at ($(A)!1.75!(M)$);
+			% Các đường
+			\draw (A)--(M)--(x);
+			\draw (A)--(N)--(y);
+			\draw (M)--(O)--(N);
+			\fill (O) circle (1.3pt);
+			\node[below left] at (A) {$A$};
+			\node[left] at (M) {$M$};
+			\node[above right] at (O) {$O$};
+			\node[below] at (N) {$N$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Điểm $O$ nằm giữa $M,N$, mà $M,N$ thuộc hai cạnh của góc $\widehat{MAN}$ và khác $A$. Do đó $O$ nằm trong góc $\widehat{MAN}$.
+			\item Không. $M,N$ nằm trên hai cạnh là hai tia đối nhau của góc bẹt $\widehat{MON}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho ba điểm $M, N, P$ không thẳng hàng nằm ngoài đường thẳng $a$. Biết rằng đường thẳng $a$ cắt đoạn thẳng $MN$ nhưng không cắt đoạn $MP$.
+	\begin{listEX}
+		\item Gọi tên hai nửa mặt phẳng đối nhau bờ $a$.
+		\item Đoạn thẳng $NP$ có cắt đường thẳng $a$ không? Vì sao?
+	\end{listEX}
+	\begin{center} %HÌNH 1
+		\begin{tikzpicture}
+			\tkzDefPoints{0/1/M,2/-1/N,3/2/P,-2/0/a,5/0/b}
+			\tkzDrawSegments[color=blue](a,b N,M M,P)
+			\tkzDrawPoints[color=red,fill=red](M,N,P)
+			\tkzLabelPoints[above,color=red](M,a)
+			\tkzLabelPoints[right,color=red](P,N)
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Hai điểm không thuộc đường thẳng $a$ nằm cùng phía đối với $a$ khi đoạn thẳng nối chúng không cắt $a$; nếu nằm khác phía thì đoạn thẳng nối chúng cắt $a$.
+		\begin{listEX}[1]
+			\item Vì $a$ cắt $MN$ nên $M,N$ ở hai phía của $a$.\\
+			Vì $a$ không cắt $MP$ nên $M,P$ cùng phía.\\
+			Hai nửa mặt phẳng đối nhau là nửa mặt phẳng bờ $a$ chứa $M,P$ và nửa mặt phẳng bờ $a$ chứa $N$.
+			\item Từ ý a), $P$ cùng phía với $M$ còn $N$ khác phía với $M$.\\
+			Do đó $N,P$ khác phía đối với $a$, suy ra đoạn thẳng $NP$ cắt đường thẳng $a$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+\begin{listEX}[2]
+		\item Vẽ góc $\widehat{xOy}$ khác góc bẹt, lấy hai điểm $A,B$ nằm trong góc đó sao cho hai tia $OA,OB$ phân biệt.
+		\item Vẽ hai tia $OA,OB$ và kể tên tất cả các góc có trong hình.
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 2
+			\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+				\begin{scope}[shift={(0.0,0)}]
+					\coordinate (O) at (0,0);
+					\coordinate (x) at (0:1.63);
+					\draw (O)--(x);
+					\node[anchor=center,inner sep=1pt] at (0:1.79) {$x$};
+					\coordinate (A) at (25:1.0);
+					\draw (O)--(25:1.63);
+					\fill (A) circle (1.2pt);
+					\node[below right] at (A) {$A$};
+					\coordinate (B) at (50:1.1);
+					\draw (O)--(50:1.63);
+					\fill (B) circle (1.2pt);
+					\node[above left] at (B) {$B$};
+					\coordinate (y) at (80:1.63);
+					\draw (O)--(y);
+					\node[anchor=center,inner sep=1pt] at (80:1.79) {$y$};
+					\node[below] at (O) {$O$};
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Vẽ hai tia $Ox,Oy$ chung gốc $O$ tạo một góc khác góc bẹt.\\
+			Chọn $A,B$ ở phần trong góc, không nằm trên cùng một tia gốc $O$.
+			\item Vẽ $OA,OB$.\\
+			Mỗi cặp trong bốn tia $Ox,OA,OB,Oy$ tạo một góc.\\
+			Liệt kê lần lượt: $\widehat{xOA}$, $\widehat{xOB}$, $\widehat{xOy}$, $\widehat{AOB}$, $\widehat{AOy}$, $\widehat{BOy}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Nhìn vào hình vẽ hãy đọc tên một góc ở đỉnh $A$ và một góc ở đỉnh $C$.
+	\begin{center} %HÌNH 9
+		\begin{tikzpicture}[scale=1,font=\footnotesize, line join=round, line cap=round,>=stealth]
+			\coordinate (B) at (1,0);
+			\coordinate (N) at (3,0);
+			\coordinate (C) at (7,0);
+			\coordinate (A) at (4,4);
+			\coordinate (M) at (3.5,2);
+			% Vẽ các đoạn thẳng (Màu xanh dương)
+			\draw[color=blue] (B) -- (C);
+			\draw[color=blue] (B) -- (A);
+			\draw[color=blue] (C) -- (A);
+			\draw[color=blue] (C) -- (M);
+			\draw[color=blue] (N) -- (A);
+			% Vẽ các điểm và nhãn (Màu đỏ)
+			\fill[color=red] (B) circle (1.5pt) node[below] {$B$};
+			\fill[color=red] (N) circle (1.5pt) node[below] {$N$};
+			\fill[color=red] (C) circle (1.5pt) node[below] {$C$};
+			\fill[color=red] (A) circle (1.5pt) node[above] {$A$};
+			\fill[color=red] (M) circle (1.5pt) node[left] {$M$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Mỗi góc có hai cạnh là hai tia chung gốc. Khi dùng tên góc bằng ba chữ cái, chữ ở giữa phải là tên đỉnh của góc. \\
+		Một góc đỉnh $A$ là $\widehat{BAC}$ và một góc đỉnh $C$ là $\widehat{ACM}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(H)]
+Quan sát mặt đồng hồ dưới đây. Trong các vạch chỉ số trên đồng hồ, những vạch nào nằm trong góc tạo bởi kim giờ và kim phút khi đồng hồ chỉ 8 giờ 15 phút.
+	\begin{center} %HÌNH 14
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\begin{scope}[shift={(0.0,0)}]
+				\draw (0,0) circle (1.32);
+				\draw (0,0) circle (1.25);
+				\foreach \k in {1,...,60}{
+					\pgfmathsetmacro{\an}{90-6*\k}
+					\pgfmathsetmacro{\rr}{mod(\k,5)==0?1.09:1.19}
+					\draw (\an:1.25)--(\an:\rr);
+				}
+				\foreach \k in {1,...,12}{
+					\node[font=\scriptsize] at (90-30*\k:.94) {$\k$};
+				}
+				\draw[thick,->] (0,0)--(-157.5:.62);
+				\draw[->] (0,0)--(0:1.03);
+				\fill (0,0) circle (1pt);
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Kim phút chỉ số $3$, kim giờ nằm giữa số $8$ và số $9$, gần số $8$.\\
+		Trong góc nhỏ tạo bởi hai kim có các vạch chỉ số $4{,}5{,}6{,}7{,}8$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho ba điểm $R$, $I$, $M$ không thẳng hàng.
+	\begin{listEX}[1]
+		\item Vẽ đường thẳng đi qua $R$ và $M$.
+		\item Vẽ đoạn thẳng có hai mút là $R$ và $I$.
+		\item Vẽ nửa đường thẳng gốc $M$ đi qua $I$.
+		\item Vẽ đường thẳng $a$ cắt hai đoạn thẳng $IR$, $IM$ nhưng không cắt đoạn thẳng $RM$.
+	\end{listEX}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Vẽ đường thẳng qua $R,M$, kéo dài về cả hai phía.
+			\begin{center} %HÌNH 16
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					\coordinate (R) at (0,0);
+					\coordinate (H) at (-2,0);
+					\coordinate (M) at (2,0);
+					\coordinate (K) at (4,0);
+					\tkzDrawPoints(R,M)
+					\tkzLabelPoints[below](R,M)
+					\tkzDrawSegments(H,K)
+				\end{tikzpicture}
+			\end{center}
+			\item Nối $R,I$ và dừng ở hai đầu mút để được đoạn thẳng $RI$.
+			\begin{center} %HÌNH 17
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					\coordinate (R) at (0,0);
+					\coordinate (I) at (-2,0);
+					% \coordinate (I) at (2,-2);
+					%   \coordinate (K) at (4,0);
+					\tkzDrawPoints(R,I)
+					\tkzLabelPoints[below](R,I)
+					\tkzDrawSegments(R,I)
+				\end{tikzpicture}
+			\end{center}
+			\item Vẽ từ $M$ qua $I$, kéo dài về phía $I$ để được tia $MI$.
+			\begin{center} %HÌNH 18
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					% \coordinate (R) at (0,0);
+					\coordinate (M) at (0,0);
+					\coordinate (I) at (2,0);
+					\coordinate (K) at (3,0);
+					\tkzDrawPoints(I,M)
+					\tkzLabelPoints[below](M,I)
+					\tkzDrawSegments(M,K)
+				\end{tikzpicture}
+			\end{center}
+			\item Chọn hai điểm lần lượt nằm giữa $I,R$ và $I,M$.\\
+			Vẽ đường thẳng $a$ qua hai điểm ấy sao cho $R,M$ cùng phía đối với $a$ như hình.\\
+			Khi đó $a$ cắt $IR$, $IM$ nhưng không cắt $RM$.
+			\begin{center} %HÌNH 19
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					\coordinate (I) at (0,0);
+					\coordinate (R) at (4,3);
+					\coordinate (M) at (5,0);
+					\coordinate(a) at (0,3);
+					\coordinate (b) at (3,-1);
+					\tkzLabelPoints[below](I,M)
+					\tkzLabelPoints[above](R,a)
+					\tkzDrawSegments(I,R R,M M,I a,b)
+				\end{tikzpicture}
+			\end{center}
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+Cho ba tia phân biệt chung gốc $Oa,Ob,Oc$, trong đó không có hai tia nào đối nhau. Hỏi có bao nhiêu góc có hai cạnh là hai trong ba tia đã cho?
+	\loigiai{
+		Mỗi cặp hai tia phân biệt chung gốc tạo thành một góc.\\
+		Ghép $Oa$ với $Ob$, $Oc$ và ghép $Ob$ với $Oc$, được ba góc $\widehat{aOb}$, $\widehat{aOc}$, $\widehat{bOc}$.\\
+		Vậy có $3$ góc.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Quan sát hình. Chỉ ra tên các góc có trong hình.
+	\begin{center} %HÌNH 3
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\begin{scope}[shift={(0.0,0)}]
+				\coordinate (O) at (0,0);
+				\coordinate (a) at (0:1.6300000000000001);
+				\draw (O)--(a);
+				\node[anchor=center,inner sep=1pt] at (0:1.79) {$a$};
+				\coordinate (b) at (29:1.6300000000000001);
+				\draw (O)--(b);
+				\node[anchor=center,inner sep=1pt] at (29:1.79) {$b$};
+				\coordinate (c) at (75:1.6300000000000001);
+				\draw (O)--(c);
+				\node[anchor=center,inner sep=1pt] at (75:1.79) {$c$};
+				\node[below] at (O) {$O$};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Ba tia $Oa,Ob,Oc$ chung gốc $O$. Mỗi cặp tia tạo thành một góc.\\
+		Các góc có trong hình là $\widehat{aOb}$, $\widehat{bOc}$, $\widehat{aOc}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(V)]
+Cho hai tia $Ox$, $Oy$ khác nhau và không đối nhau. Tia $Oz$ nằm giữa hai tia $Ox$, $Oy$. Tia $Ot$ nằm giữa hai tia $Ox$, $Oz$. Lấy điểm $A$ thuộc tia $Ox$, điểm $B$ thuộc tia $Oy$ sao cho $A,B$ khác $O$. Đường thẳng $AB$ cắt tia $Oz$, $Ot$ theo thứ tự tại $M$, $N$. Chứng tỏ rằng:
+	\begin{listEX}[1]
+		\item Điểm $N$ nằm trong góc $\widehat{xOz}$.
+		\item Điểm $M$ nằm trong góc $\widehat{yOt}$.
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 16
+			\begin{tikzpicture}[scale=1.2]
+				\tkzDefPoints{0/0/O,4/0/y,1/3.5/t,-1/3/x,2.5/2.5/z}
+				\tkzDefPointBy[homothety = center O ratio 0.7](x)\tkzGetPoint{A}
+				\tkzDefPointBy[homothety = center O ratio 0.7](y)\tkzGetPoint{B}
+				\tkzInterLL(A,B)(O,z) \tkzGetPoint{M}
+				\tkzInterLL(A,B)(O,t) \tkzGetPoint{N}
+				\tkzDrawSegments[color=blue](O,y O,x O,z O,t A,B)
+				\tkzDrawPoints[color=red](A,B,M,N,O)
+				\tkzLabelPoints[left,color=red](A,x)
+				\tkzLabelPoints[below,color=red](O,B,y,M)
+				\tkzLabelPoints[right,color=red](z,t)
+				\tkzLabelPoints[above right,color=red](N)
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Vì $Ot$ nằm giữa hai tia $Ox,Oz$ nên mọi điểm trên tia $Ot$ khác $O$ đều nằm trong góc $\widehat{xOz}$.\\
+			Vì $A,B$ khác $O$ và thuộc hai tia khác nhau, không đối nhau nên đường thẳng $AB$ không đi qua $O$. Do đó $N$ khác $O$.\\
+			Vì $N$ thuộc tia $Ot$ nên $N$ nằm trong góc $\widehat{xOz}$.
+			\item Vì $Oz$ nằm giữa hai tia $Ox,Oy$ và $Ot$ nằm giữa hai tia $Ox,Oz$ nên các tia theo thứ tự $Ox,Ot,Oz,Oy$ trong góc $\widehat{xOy}$.\\
+			Do đó tia $Oz$ nằm giữa hai tia $Ot,Oy$. Vì $M$ thuộc tia $Oz$ và $M$ khác $O$ (do $AB$ không đi qua $O$), nên $M$ nằm trong góc $\widehat{yOt}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho hình vẽ:
+	\begin{center} %HÌNH 2
+		\begin{tikzpicture}
+			\tkzDefPoints{-1/0/x_start,0/0/A,4/0/B,5/0/t_end,0.5/-2/y_start,3.5/2/z_end}
+			\tkzInterLL(x_start,t_end)(y_start,z_end)\tkzGetPoint{O}
+			\coordinate (D) at ($(O)-(1,4/3)$) ;
+			\coordinate (C) at ($(O)+(1,4/3)$) ;
+			\tkzDrawSegments[color=blue](x_start,t_end y_start,z_end A,D B,C)
+			\tkzDrawPoints[fill=red](A,B,O,D,C)
+			\tkzLabelPoints[above,color=red](A)
+			\tkzLabelPoints[left,color=red](C)
+			\tkzLabelPoints[below right,color=red](O)
+			\tkzLabelPoints[below,color=red](B)
+			\tkzLabelPoints[right,color=red](D)
+			\draw[color=red] (-1,0) node[above left]{$x$};
+			\draw[color=red] (5,0) node[above right]{$t$};
+			\draw[color=red] (0.5,-2) node[below left]{$y$};
+			\draw[color=red] (3.5,2) node[above right]{$z$};
+		\end{tikzpicture}
+	\end{center}
+	\begin{listEX}
+		\item Hình bên có mấy đoạn thẳng?
+		\item Những cặp đoạn thẳng nào không cắt nhau?
+		\item Tia $Ox$ không cắt đoạn thẳng nào?
+	\end{listEX}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Trên đường thẳng qua $A,O,B$ có ba đoạn $OA$, $OB$, $AB$; trên đường thẳng qua $D,O,C$ có ba đoạn $OD$, $OC$, $CD$.\\
+			Hai đoạn nối ngoài là $AD$, $BC$.\\
+			Tổng cộng có $3+3+2=8$ đoạn thẳng.
+			\item Các đoạn trên hai đường thẳng chính đều đi qua $O$ nên cắt nhau tại $O$.\\
+			Đoạn $AD$ không cắt $OB$, $OC$, $BC$; đoạn $BC$ không cắt $OA$, $OD$.\\
+			Vậy có năm cặp không cắt nhau: $OA$ và $BC$; $OC$ và $AD$; $OD$ và $BC$; $OB$ và $AD$; $AD$ và $BC$.
+			\item Tia $Ox$ chứa $A$ và $O$.\\
+			Do đó tia này cắt $OA$, $AB$, $AD$ tại $A$ hoặc trên $OA$, cắt $OB$, $OC$, $OD$, $CD$ tại $O$.\\
+			Đoạn $BC$ không có điểm chung với tia $Ox$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+Cho ba đường thẳng phân biệt $xx'$, $yy'$, $zz'$ cắt nhau tại $O$.
+	\begin{listEX}[1]
+		\item Kể tên các góc bẹt.
+		\item Có bao nhiêu góc không phải là góc bẹt, kể tên các góc đó?
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 3
+			\begin{tikzpicture}[scale=1]
+				\tkzDefPoints{0/0/O,-3/0/x, 3/0/x', -2.5/1.5/y, 2.5/-1.5/y',2/1/z,-2/-1/z'}
+				\tkzDrawSegments[color=blue](x',x y',y z',z)
+				\tkzDrawPoints[color=red](O)
+				\tkzLabelPoints[below,color=red](O,x,z,x')
+				\tkzLabelPoints[above,color=red](y,z',y')
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Góc bẹt có hai cạnh là hai tia đối nhau.\\
+			Ba cặp tia đối nhau cho ba góc bẹt $\widehat{xOx'}$, $\widehat{yOy'}$, $\widehat{zOz'}$.
+			\item Mỗi cặp trong sáu tia chung gốc tạo một góc; đếm mỗi cặp đúng một lần.\\
+			Tổng số góc là $6\cdot5:2=15$.\\
+			Trừ ba góc bẹt, còn $15-3=12$ góc không bẹt.\\
+			Đó là $\widehat{xOy}$, $\widehat{xOz}$, $\widehat{xOz'}$, $\widehat{xOy'}$, $\widehat{yOz}$, $\widehat{yOz'}$, $\widehat{yOx'}$, $\widehat{zOx'}$, $\widehat{zOy'}$, $\widehat{x'Oy'}$, $\widehat{x'Oz'}$, $\widehat{y'Oz'}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-1-(N)]
+Viết tên các góc trên hình vẽ sau bằng kí hiệu.
+	\begin{center} %HÌNH 8
+		\begin{tikzpicture}[scale=0.5,font=\footnotesize,line join=round, line cap=round, >=stealth]
+			\tkzSetUpPoint[size=2,color=red]
+			\tkzDefPoints{0/0/O,3/0/r}
+			\tkzDrawPoints[color=red](O)
+			\tkzLabelPoints[left,color=red](O)
+			\tkzDrawLines[add=0 and .2,color=blue](O,r)
+			\tkzDefPointBy[rotation = center O angle 40](r)
+			\tkzGetPoint{q}
+			\tkzDefPointBy[rotation = center O angle 100](r)
+			\tkzGetPoint{p}
+			\tkzDrawLines[add=0 and .2,color=blue](O,q)
+			\tkzDrawLines[add=0 and .2,color=blue](O,p)
+			\tkzLabelPoints[right,color=red](p)
+			\tkzLabelPoints[below,color=red](q,r)
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Mỗi góc có hai cạnh là hai tia chung gốc. Khi dùng tên góc bằng ba chữ cái, chữ ở giữa phải là tên đỉnh của góc. \\
+		Từ hình vẽ, ta có các góc là: $\widehat{pOq}$, $\widehat{qOr}$, $\widehat{pOr}$.
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-2-(V)]
+Cho hai tia $Ox$, $Oy$ khác nhau và không đối nhau. Tia $Oz$ nằm giữa hai tia $Ox$, $Oy$. Tia $Ot$ nằm giữa hai tia $Ox$, $Oz$. Lấy điểm $A$ thuộc tia $Ox$, điểm $B$ thuộc tia $Oy$ sao cho $A,B$ khác $O$. Đường thẳng $AB$ cắt tia $Oz$, $Ot$ theo thứ tự tại $M$, $N$. Chứng tỏ rằng
+	\begin{listEX}[1]
+		\item Điểm $N$ nằm trong góc $\widehat{xOz}$.
+		\item Điểm $M$ nằm trong góc $\widehat{yOt}$.
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 18
+			\begin{tikzpicture}[scale=1.2]
+				\tkzDefPoints{0/0/O,4/0/y,1/3.5/t,-1/3/x,2.5/2.5/z}
+				\tkzDefPointBy[homothety = center O ratio 0.7](x)\tkzGetPoint{A}
+				\tkzDefPointBy[homothety = center O ratio 0.7](y)\tkzGetPoint{B}
+				\tkzInterLL(A,B)(O,z) \tkzGetPoint{M}
+				\tkzInterLL(A,B)(O,t) \tkzGetPoint{N}
+				\tkzDrawSegments[color=blue](O,y O,x O,z O,t A,B)
+				\tkzDrawPoints[color=red](A,B,M,N,O)
+				\tkzLabelPoints[color=red,left](A,x)
+				\tkzLabelPoints[color=red,below](O,B,y,M)
+				\tkzLabelPoints[color=red,right](z,t)
+				\tkzLabelPoints[color=red,above right](N)
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Vì $Ot$ nằm giữa hai tia $Ox,Oz$ nên mọi điểm trên tia $Ot$ khác $O$ đều nằm trong góc $\widehat{xOz}$.\\
+			Vì $A,B$ khác $O$ và thuộc hai tia khác nhau, không đối nhau nên đường thẳng $AB$ không đi qua $O$. Do đó $N$ khác $O$.\\
+			Vì $N$ thuộc tia $Ot$ nên $N$ nằm trong góc $\widehat{xOz}$.
+			\item Vì $Oz$ nằm giữa hai tia $Ox,Oy$ và $Ot$ nằm giữa hai tia $Ox,Oz$ nên các tia theo thứ tự $Ox,Ot,Oz,Oy$ trong góc $\widehat{xOy}$.\\
+			Do đó tia $Oz$ nằm giữa hai tia $Ot,Oy$. Vì $M$ thuộc tia $Oz$ và $M$ khác $O$ (do $AB$ không đi qua $O$), nên $M$ nằm trong góc $\widehat{yOt}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho ba điểm $M, N, P$ không thẳng hàng nằm ngoài đường thẳng $a$. Biết rằng đường thẳng $a$ cắt đoạn thẳng $MN$ nhưng không cắt đoạn $MP$.
+	\begin{listEX}[1]
+		\item Gọi tên hai nửa mặt phẳng đối nhau bờ $a$.
+		\item Đoạn thẳng $NP$ có cắt đường thẳng $a$ không? Vì sao?
+	\end{listEX}
+	\begin{center} %HÌNH 20
+		\begin{tikzpicture}
+			\tkzDefPoints{0/1/M,2/-1/N,3/2/P,-2/0/a,5/0/b}
+			\tkzDrawSegments[color=blue](a,b N,M M,P)
+			\tkzDrawPoints[color=red](M,N,P)
+			\tkzLabelPoints[color=red,above](M,a)
+			\tkzLabelPoints[color=red,right](P,N)
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Hai điểm không thuộc đường thẳng $a$ nằm cùng phía đối với $a$ khi đoạn thẳng nối chúng không cắt $a$; nếu nằm khác phía thì đoạn thẳng nối chúng cắt $a$.
+		\begin{listEX}[1]
+			\item Vì $a$ cắt $MN$ nên $M,N$ ở hai phía của $a$.\\
+			Vì $a$ không cắt $MP$ nên $M,P$ cùng phía.\\
+			Hai nửa mặt phẳng đối nhau là nửa mặt phẳng bờ $a$ chứa $M,P$ và nửa mặt phẳng bờ $a$ chứa $N$.
+			\item Từ ý a), $P$ cùng phía với $M$ còn $N$ khác phía với $M$.\\
+			Do đó $N,P$ khác phía đối với $a$, suy ra đoạn thẳng $NP$ cắt đường thẳng $a$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(H)]
+Cho hình vẽ.
+	\begin{listEX}[2]
+		\item Viết tất cả các tia gốc $O$.
+		\item Viết tất cả các đoạn thẳng có trong hình vẽ.
+		\item Viết tất cả các góc có trong hình vẽ.
+	\end{listEX}
+	\begin{center} %HÌNH 12
+		\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+			\coordinate (O) at (0.490,-3.675);
+			\coordinate (A) at (2.975,-3.675);
+			\coordinate (B) at (2.240,-2.170);
+			\coordinate (x) at ($(O)!2.16!(B)$);
+			\coordinate (y) at (5.425,-3.675);
+			\coordinate (z) at ($(A)!2.2!(B)$);
+			% Các đường
+			\draw (O)--(B)--(x);
+			\draw (O)--(A)--(y);
+			\draw (z)--(B)--(A);
+			\node[below left] at (O) {$O$};
+			\node[below] at (A) {$A$};
+			\node[left] at (B) {$B$};
+			\node[above] at (x) {$x$};
+			\node[below] at (y) {$y$};
+			\node[left] at (z) {$z$};
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Các tia gốc $O$ là $Ox$ (hay $OB$), $Oy$ (hay $OA$).
+			\item Các đoạn thẳng có hai đầu mút được đặt tên bằng chữ hoa là $OA,OB,AB$.
+			\item Mỗi cặp tia chung gốc tạo thành một góc. Xét lần lượt các đỉnh $O,A,B$.
+			Tại $O$ có hai tia $OA,OB$, nên có góc $\widehat{BOA}$.\\
+			Tại $A$ có ba tia $AO,AB,Ay$, nên có ba góc $\widehat{OAB}$, $\widehat{BAy}$, $\widehat{OAy}$.\\
+			Tại $B$ có bốn tia $BA,BO,Bx,Bz$, nên có sáu góc $\widehat{ABO}$, $\widehat{ABx}$, $\widehat{xBz}$, $\widehat{zBO}$, $\widehat{OBx}$, $\widehat{ABz}$.\\
+			Vậy có $1+3+6=10$ góc.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho ba điểm $D$, $E$, $F$ không thẳng hàng.
+	\begin{listEX}[1]
+		\item Vẽ đoạn thẳng có hai đầu là $D$ và $E$.
+		\item Vẽ nửa đường thẳng gốc $E$ đi qua $F$.
+		\item Vẽ đường thẳng $d$ đi qua điểm $D$ và cắt đoạn thẳng $EF$.
+	\end{listEX}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Chấm hai điểm phân biệt $D,E$.\\
+			Nối $D$ với $E$, dừng nét vẽ ở hai điểm để được đoạn thẳng $DE$.
+			\begin{center} %HÌNH 13
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					\coordinate (D) at (0,0);
+					\coordinate (E) at (2,0);
+					\tkzDrawPoints(D,E)
+					\tkzDrawSegments(D,E)
+					\tkzLabelPoints[below](D,E)
+				\end{tikzpicture}
+			\end{center}
+			\item Chấm $E,F$ phân biệt.\\
+			Vẽ từ $E$ qua $F$ rồi kéo dài về phía $F$ để được tia $EF$.
+			\begin{center} %HÌNH 14
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					% \coordinate (R) at (0,0);
+					\coordinate (E) at (0,0);
+					\coordinate (F) at (2,0);
+					\coordinate (K) at (4,0);
+					\tkzDrawPoints(E,F)
+					\tkzLabelPoints[below](E,F)
+					\tkzDrawSegments(E,K)
+				\end{tikzpicture}
+			\end{center}
+			\item Chọn một điểm nằm giữa $E,F$, vẽ đường thẳng $d$ đi qua $D$ và điểm vừa chọn.\\
+			Vì điểm đó thuộc đoạn $EF$ nên $d$ cắt đoạn $EF$.
+			\begin{center} %HÌNH 15
+				\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
+					\coordinate (D) at (0,2);
+					\coordinate (E) at (-2,0);
+					\coordinate (F) at (3,0);
+					\coordinate(d) at (-2,4);
+					\coordinate (b) at (3,-1);
+					\tkzDrawPoints(D,E,F)
+					\tkzLabelPoints[below](E,F)
+					\tkzLabelPoints[above](D,d)
+					\tkzDrawSegments(E,F d,b)
+				\end{tikzpicture}
+			\end{center}
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(V)]
+Cho hai tia $Ox,Oy$ là hai tia đối nhau. Trên tia $Ox$ lấy điểm $A$ sao cho $OA=4\,\text{cm}$. Trên tia $Oy$ lấy điểm $B$ sao cho $OB=2\,\text{cm}$. Gọi $C$ là trung điểm của đoạn thẳng $OA$.
+	\begin{listEX}[2]
+		\item Tính độ dài đoạn thẳng $AB$.
+		\item Điểm $O$ có là trung điểm của đoạn thẳng $BC$ không? Vì sao?
+		\item Vẽ tia $Oz$ khác tia $Ox,Oy$. Viết tên các góc có trong hình vẽ.
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 5
+			\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+				\coordinate (y) at (0.000,-3.150);
+				\coordinate (B) at (1.050,-3.150);
+				\coordinate (O) at (3.150,-3.150);
+				\coordinate (C) at (5.250,-3.150);
+				\coordinate (A) at (7.350,-3.150);
+				\coordinate (x) at (8.750,-3.150);
+				\coordinate (z) at (4.900,0.000);
+				% Các đường
+				\draw (y)--(B)--(O)--(C)--(A)--(x);
+				\draw (O)--(z);
+				\fill (B) circle (1.3pt);
+				\fill (C) circle (1.3pt);
+				\fill (A) circle (1.3pt);
+				\fill (O) circle (1.3pt);
+				\node[below] at (y) {$y$};
+				\node[below] at (B) {$B$};
+				\node[below] at (O) {$O$};
+				\node[below] at (C) {$C$};
+				\node[below] at (A) {$A$};
+				\node[below] at (x) {$x$};
+				\node[above] at (z) {$z$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Hai tia $Ox$, $Oy$ đối nhau, $A\in Ox$, $B\in Oy$ và $A,B\ne O$ nên $O$ nằm giữa $A,B$.\\
+			Khi một điểm nằm giữa hai điểm còn lại, tổng độ dài hai đoạn nhỏ bằng độ dài đoạn lớn.\\
+			Do đó
+			\begin{center}
+				$AB=AO+OB=4+2=6\,\text{cm}.$
+			\end{center}
+			\item Trung điểm của đoạn thẳng nằm giữa hai đầu mút và cách đều hai đầu mút.\\
+			Vì $C$ là trung điểm của $OA$ nên $C$ nằm giữa $O,A$ và
+			\begin{center}
+				$OC=\dfrac{OA}{2}=\dfrac{4}{2}=2\,\text{cm}.$
+			\end{center}
+			Vì $C\in Ox$, $B\in Oy$ và $Ox,Oy$ đối nhau nên $O$ nằm giữa $B,C$.\\
+			Lại có $OB=OC=2\,\text{cm}$, vậy $O$ là trung điểm của $BC$.
+			\item Vẽ tia $Oz$ khác hai tia $Ox,Oy$.\\
+			Tại $O$, ba cặp tia phân biệt tạo các góc $\widehat{xOy}$, $\widehat{xOz}$, $\widehat{zOy}$.\\
+			Trên đường thẳng $xy$, tại các điểm $A,B,C$ có các góc bẹt $\widehat{OAx}$, $\widehat{OBy}$, $\widehat{OCA}$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho hình vẽ:
+	\begin{listEX}[1]
+		\item Hình bên có mấy đoạn thẳng?
+		\item Những cặp đoạn thẳng nào không cắt nhau?
+		\item Tia $Ox$ không cắt đoạn thẳng nào?
+	\end{listEX}
+	\begin{center} %HÌNH 6
+		\begin{tikzpicture}
+			\tkzDefPoints{-1/0/x,0/0/A,4/0/B,5/0/t,0.5/-2/y,3.5/2/z}
+			\tkzInterLL(x,t)(y,z)\tkzGetPoint{O}
+			\coordinate (D) at ($(O)-(1,4/3)$) ;
+			\coordinate (C) at ($(O)+(1,4/3)$) ;
+			\tkzDrawSegments[color=blue](x,t y,z A,D B,C)
+			\tkzDrawPoints[color=red, fill=red](A,B,O,D,C)
+			\tkzLabelPoints[above, color=red](x,A)
+			\tkzLabelPoints[left, color=red](y,C)
+			\tkzLabelPoints[below right, color=red](O)
+			\tkzLabelPoints[below, color=red](B)
+			\tkzLabelPoints[right, color=red](D)
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Trên đường thẳng qua $A,O,B$ có ba đoạn $OA$, $OB$, $AB$; trên đường thẳng qua $D,O,C$ có ba đoạn $OD$, $OC$, $CD$.\\
+			Hai đoạn nối ngoài là $AD$, $BC$.\\
+			Tổng cộng có $3+3+2=8$ đoạn thẳng.
+			\item Các đoạn trên hai đường thẳng chính đều đi qua $O$ nên cắt nhau tại $O$.\\
+			Đoạn $AD$ không cắt $OB$, $OC$, $BC$; đoạn $BC$ không cắt $OA$, $OD$.\\
+			Vậy có năm cặp không cắt nhau: $OA$ và $BC$; $OC$ và $AD$; $OD$ và $BC$; $OB$ và $AD$; $AD$ và $BC$.
+			\item Tia $Ox$ chứa $A$ và $O$.\\
+			Do đó tia này cắt $OA$, $AB$, $AD$ tại $A$ hoặc trên $OA$, cắt $OB$, $OC$, $OD$, $CD$ tại $O$.\\
+			Đoạn $BC$ không có điểm chung với tia $Ox$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-5-(V)]
+Trên tia $Ax$, lấy hai điểm $M,N$ sao cho $AM=9\,\text{cm}$, $AN=4{,}5\,\text{cm}$.
+	\begin{listEX}[1]
+		\item Tính $MN$, điểm $N$ có là trung điểm của đoạn $AM$ không? Vì sao?
+		\item Lấy điểm $B$ không thuộc đường thẳng chứa tia $Ax$. Vẽ các tia $BA,BM,BN$. Kể tên các góc có trong hình?
+	\end{listEX}
+	\loigiai{
+		\begin{center} %HÌNH 7
+			\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,line cap=round,line join=round]
+				\coordinate (A) at (0.000,-3.150);
+				\coordinate (N) at (3.500,-3.150);
+				\coordinate (M) at (7.000,-3.150);
+				\coordinate (x) at (8.400,-3.150);
+				\coordinate (B) at (2.625,-0.175);
+				% Các đường
+				\draw (A)--(N)--(M)--(x);
+				\coordinate (P) at ($(B)!1.24!(A)$);
+				\coordinate (Q) at ($(B)!1.24!(N)$);
+				\coordinate (R) at ($(B)!1.24!(M)$);
+				\draw (B)--(P);
+				\draw (B)--(Q);
+				\draw (B)--(R);
+				\foreach \p in {A,N,M,B,P,Q,R}{\fill (\p) circle (1.2pt);}
+				\node[below] at (A) {$A$};
+				\node[below] at (N) {$N$};
+				\node[below] at (M) {$M$};
+				\node[below] at (x) {$x$};
+				\node[above] at (B) {$B$};
+				\node[below left] at (P) {$P$};
+				\node[below] at (Q) {$Q$};
+				\node[below right] at (R) {$R$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{listEX}[1]
+			\item Vì $AN<AM$ và $N,M$ cùng thuộc tia $Ax$ nên $N$ nằm giữa $A,M$.\\
+			Khi đó $AN+NM=AM$, suy ra
+			\begin{center}
+				$MN=AM-AN=9-4{,}5=4{,}5\,\text{cm}.$
+			\end{center}
+			Vì $N$ nằm giữa $A,M$ và $AN=NM=4{,}5\,\text{cm}$ nên $N$ là trung điểm của $AM$.
+			\item Vẽ các tia $BA,BM,BN$ như hình.\\
+			Để gọi tên các góc tại giao điểm, lấy $P,Q,R$ lần lượt trên các tia $BA,BN,BM$ sao cho $A$ nằm giữa $B,P$, $N$ nằm giữa $B,Q$, $M$ nằm giữa $B,R$.\\
+			Mỗi cặp tia phân biệt chung gốc tạo thành một góc.\\
+			Tại $B$ có ba góc $\widehat{ABN}$, $\widehat{NBM}$, $\widehat{ABM}$.\\
+			Tại $A$ có ba góc $\widehat{BAx}$, $\widehat{PAx}$, $\widehat{BAP}$.\\
+			Tại $N$ có sáu góc $\widehat{ANB}$, $\widehat{BNM}$, $\widehat{ANM}$, $\widehat{ANQ}$, $\widehat{QNM}$, $\widehat{BNQ}$.\\
+			Tại $M$ có sáu góc $\widehat{AMB}$, $\widehat{BMx}$, $\widehat{AMx}$, $\widehat{AMR}$, $\widehat{RMx}$, $\widehat{BMR}$.\\
+			Vậy trong hình có $3+3+6+6=18$ góc.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho hình vẽ:
+	\begin{listEX}
+		\item Hình bên có mấy đoạn thẳng?
+		\item Những cặp đoạn thẳng nào không cắt nhau?
+		\item Tia $Ox$ không cắt đoạn thẳng nào?
+	\end{listEX}
+	\begin{center} %HÌNH 7
+		\begin{tikzpicture}
+			\tkzDefPoints{-1/0/x,0/0/A,4/0/B,5/0/t,0.5/-2/y,3.5/2/z}
+			\tkzInterLL(x,t)(y,z)\tkzGetPoint{O}
+			\coordinate (D) at ($(O)-(1,4/3)$) ;
+			\coordinate (C) at ($(O)+(1,4/3)$) ;
+			\tkzDrawSegments[color=blue](x,t y,z A,D B,C)
+			\tkzDrawPoints[fill=red,color=red](A,B,O,D,C)
+			\tkzLabelPoints[color=red,above](x,A)
+			\tkzLabelPoints[color=red,left](y,C)
+			\tkzLabelPoints[color=red,below right](O)
+			\tkzLabelPoints[color=red,below](B)
+			\tkzLabelPoints[color=red,right](D)
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Trên đường thẳng qua $A,O,B$ có ba đoạn $OA$, $OB$, $AB$; trên đường thẳng qua $D,O,C$ có ba đoạn $OD$, $OC$, $CD$.\\
+			Hai đoạn nối ngoài là $AD$, $BC$.\\
+			Tổng cộng có $3+3+2=8$ đoạn thẳng.
+			\item Các đoạn trên hai đường thẳng chính đều đi qua $O$ nên cắt nhau tại $O$.\\
+			Đoạn $AD$ không cắt $OB$, $OC$, $BC$; đoạn $BC$ không cắt $OA$, $OD$.\\
+			Vậy có năm cặp không cắt nhau: $OA$ và $BC$; $OC$ và $AD$; $OD$ và $BC$; $OB$ và $AD$; $AD$ và $BC$.
+			\item Tia $Ox$ chứa $A$ và $O$.\\
+			Do đó tia này cắt $OA$, $AB$, $AD$ tại $A$ hoặc trên $OA$, cắt $OB$, $OC$, $OD$, $CD$ tại $O$.\\
+			Đoạn $BC$ không có điểm chung với tia $Ox$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(H)]
+Cho hình vẽ:
+	\begin{listEX}
+		\item Hình bên có mấy đoạn thẳng?
+		\item Những cặp đoạn thẳng nào không cắt nhau?
+		\item Tia $Ox$ không cắt đoạn thẳng nào?
+	\end{listEX}
+	\begin{center} %HÌNH 8
+		\begin{tikzpicture}
+			\tkzDefPoints{-1/0/x,0/0/A,4/0/B,5/0/t,0.5/-2/y,3.5/2/z}
+			\tkzInterLL(x,t)(y,z)\tkzGetPoint{O}
+			\coordinate (D) at ($(O)-(1,4/3)$) ;
+			\coordinate (C) at ($(O)+(1,4/3)$) ;
+			\tkzDrawSegments[color=blue](x,t y,z A,D B,C)
+			\tkzDrawPoints[color=red, fill=red](A,B,O,D,C)
+			\tkzLabelPoints[above, color=red](x,A)
+			\tkzLabelPoints[left, color=red](y,C)
+			\tkzLabelPoints[below right, color=red](O)
+			\tkzLabelPoints[below, color=red](B)
+			\tkzLabelPoints[right, color=red](D)
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Trên đường thẳng qua $A,O,B$ có ba đoạn $OA$, $OB$, $AB$; trên đường thẳng qua $D,O,C$ có ba đoạn $OD$, $OC$, $CD$.\\
+			Hai đoạn nối ngoài là $AD$, $BC$.\\
+			Tổng cộng có $3+3+2=8$ đoạn thẳng.
+			\item Các đoạn trên hai đường thẳng chính đều đi qua $O$ nên cắt nhau tại $O$.\\
+			Đoạn $AD$ không cắt $OB$, $OC$, $BC$; đoạn $BC$ không cắt $OA$, $OD$.\\
+			Vậy có năm cặp không cắt nhau: $OA$ và $BC$; $OC$ và $AD$; $OD$ và $BC$; $OB$ và $AD$; $AD$ và $BC$.
+			\item Tia $Ox$ chứa $A$ và $O$.\\
+			Do đó tia này cắt $OA$, $AB$, $AD$ tại $A$ hoặc trên $OA$, cắt $OB$, $OC$, $OD$, $CD$ tại $O$.\\
+			Đoạn $BC$ không có điểm chung với tia $Ox$.
+		\end{listEX}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(V)]
+Cho bốn điểm phân biệt $A$, $B$, $C$, $D$ nằm ngoài đường thẳng $a$, trong đó $A,C,D$ không thẳng hàng. Biết rằng các đoạn thẳng $AB$, $BC$ không cắt đường thẳng $a$, đoạn thẳng $CD$ cắt đường thẳng $a$.
+	\begin{listEX}
+		\item Hãy chứng tỏ hai điểm $A$ và $C$ cùng thuộc nửa mặt phẳng bờ $a$.
+		\item Hãy chứng tỏ hai điểm $A$ và $D$ thuộc hai nửa mặt phẳng đối nhau bờ $a$.
+		\item Gọi $I$ là giao điểm của đường thẳng $a$ với đoạn thẳng $AD$. Trong ba tia $CA$, $CD$, $CI$ tia nào nằm giữa hai tia còn lại?
+	\end{listEX}
+	\loigiai{
+		\begin{listEX}[1]
+			\item Hai điểm không thuộc đường thẳng $a$ nằm cùng một nửa mặt phẳng bờ $a$ khi đoạn thẳng nối chúng không cắt $a$.\\
+			$AB$ không cắt $a$ nên $A$ và $B$ nằm cùng phía đối với $a$.\\
+			$BC$ không cắt $a$ nên $B$ và $C$ nằm cùng phía đối với $a$, do đó $A$ và $C$ thuộc cùng nửa mặt phẳng bờ $a$.
+			\item $A$ và $C$ nằm cùng phía đối với $a$, $CD$ cắt $a$ nên $C$ và $D$ nằm khác phía đối với $a$.\\
+			Do đó $A$ và $D$ nằm ở hai nửa mặt phẳng đối nhau bờ $a$.
+			\item $A$ và $D$ thuộc hai nửa mặt phẳng đối nhau bờ $a$ nên $AD$ cắt $a$ tại $I$ thuộc đoạn $AD$. Vì $A,C,D$ không thẳng hàng và $I$ nằm giữa $A,D$ nên $CI$ đi qua một điểm trong góc $\widehat{ACD}$. Do đó tia $CI$ nằm giữa hai tia $CA$ và $CD$.
+		\end{listEX}
+		\begin{center} %HÌNH 17
+			\begin{tikzpicture}
+				\tkzDefPoints{0/1/A,2/3/B,4/2/C, 3/-1.5/D,-1/0/b,4.7/0/a}
+				\tkzDrawSegments[color=blue](a,b A,B B,C C,D D,A C,A)
+				\tkzInterLL(A,D)(a,b)\tkzGetPoint{I}
+				\tkzDrawSegments[dashed,color=blue](C,I)
+				\tkzDrawPoints[color=red,fill=red](A,B,C,D,I)
+				\tkzLabelPoints[above,color=red](C,a)
+				\tkzLabelPoints[left,color=red](A,B)
+				\tkzLabelPoints[below,color=red](D,I)
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{ex}
+
+\begin{ex}%[6-C8-36-4-(V)]
+Cho bốn điểm $A$, $B$, $C$, $D$ nằm ngoài đường thẳng $a$. Biết rằng cả ba đoạn thẳng $AB$, $BC$, $CD$ đều cắt $a$. Hỏi đoạn thẳng $BD$, $AD$ có cắt $a$ không?
+	\loigiai{
+		Hai điểm không thuộc đường thẳng $a$ nằm cùng phía đối với $a$ khi đoạn thẳng nối chúng không cắt $a$; nếu nằm khác phía thì đoạn thẳng nối chúng cắt $a$.
+		\begin{center} %HÌNH 23
+			\begin{tikzpicture}
+				\tkzDefPoints{0/1/A,3/1.5/C,0.5/-1/B, 4/-1.3/D,-1/0/b,4.7/0/a}
+				\tkzDrawSegments[color=blue](a,b A,B B,C C,D)
+				\tkzInterLL(A,B)(a,b)\tkzGetPoint{R}
+				\tkzInterLL(B,C)(a,b)\tkzGetPoint{S}
+				\tkzInterLL(C,D)(a,b)\tkzGetPoint{T}
+				\tkzDrawPoints[color=red](A,B,C,D,R,S,T)
+				\tkzLabelPoints[color=red,above](A,C,a)
+				\tkzLabelPoints[color=red,below](B,D)
+			\end{tikzpicture}
+		\end{center}
+		Vì $BC$ và $CD$ cắt $a$ nên $B,C$ khác phía, $C,D$ khác phía.\\
+		Suy ra $B,D$ cùng phía đối với $a$, nên $BD$ không cắt $a$.\\
+		Vì $AB$ cắt $a$ nên $A,B$ khác phía.\\
+		Do $B,D$ cùng phía, $A,D$ khác phía đối với $a$.\\
+		Vậy $AD$ cắt $a$.
+	}
+\end{ex}

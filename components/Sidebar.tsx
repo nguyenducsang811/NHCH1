@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Database, PlusCircle, LayoutDashboard, FileText, CheckCircle, SplitSquareVertical } from 'lucide-react';
+import { Database, PlusCircle, LayoutDashboard, FileText, CheckCircle, SplitSquareVertical, ArrowUpDown } from 'lucide-react';
 
 interface SidebarProps {
   activeTab: string;
@@ -14,6 +14,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
     { id: 'manage', label: 'Quản lý kho', icon: Database },
     { id: 'verifier', label: 'Sửa & Xác minh ID', icon: CheckCircle },
     { id: 'lesson-filter', label: 'Lọc từng bài', icon: SplitSquareVertical },
+    { id: 'sorter', label: 'Sắp xếp LaTeX', icon: ArrowUpDown },
     { id: 'exam', label: 'Xây dựng đề', icon: FileText },
   ];
 
